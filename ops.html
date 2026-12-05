@@ -625,11 +625,20 @@
     $("#gstatus").textContent = "טוען…"; var d0 = days;
     var end = Date.now(), start = end - days * 864e5, pstart = start - days * 864e5;
     var q = "start=" + iso(start) + "&end=" + iso(end);
-    var hits = [];
+    var hits = [], partial = false;
+    /* GoatCounter pages through hits only by excluding the ids already received, and Google's relay
+       refuses addresses over ~2,000 characters, so keep paging only while the address stays short.
+       The rest of the visits are shown as one "other pages" row (top total is always complete). */
+    var MAXURL = 1700;
     function page(excl) {
-      return gapi("/stats/hits?" + q + "&limit=100&group=day" + excl.map(function (x) { return "&exclude_paths=" + x; }).join("")).then(function (r) {
+      var path = "/stats/hits?" + q + "&limit=100&group=day" + excl.map(function (x) { return "&exclude_paths=" + x; }).join("");
+      return gapi(path).then(function (r) {
         hits = hits.concat(r.hits || []);
-        if (r.more && hits.length < 500) return page(hits.map(function (h) { return h.path_id; }));
+        if (!r.more || hits.length >= 500) return;
+        var ids = hits.map(function (h) { return h.path_id; });
+        var next = "/stats/hits?" + q + "&limit=100&group=day" + ids.map(function (x) { return "&exclude_paths=" + x; }).join("");
+        if ((GC + next).length <= MAXURL) return page(ids);
+        partial = true;
       });
     }
     Promise.all([
@@ -638,8 +647,9 @@
       page([])
     ]).then(function (res) {
       renderG(res[0], res[1], hits);
+      if (partial) $("#sites").insertAdjacentHTML("beforeend", '<p class="note">הטבלה מבוססת על ' + hits.length + ' העמודים הנצפים ביותר. עמודים עם מעט מאוד ביקורים לא נכללו, אז הסכומים לפי אתר קצת נמוכים מהסך הכללי.</p>');
       $("#gstatus").textContent = "עודכן " + new Date().toLocaleTimeString("he-IL", { hour: "2-digit", minute: "2-digit" });
-      try { localStorage.setItem(GCACHE + d0, JSON.stringify({ at: Date.now(), tot: res[0], prev: res[1], hits: hits })); } catch (e) {}
+      try { localStorage.setItem(GCACHE + d0, JSON.stringify({ at: Date.now(), tot: res[0], prev: res[1], hits: hits, partial: partial })); } catch (e) {}
     }).catch(function (e) {
       /* keep showing the last numbers that did load, and say plainly that this refresh failed */
       var c = null; try { c = JSON.parse(localStorage.getItem(GCACHE + d0) || "null"); } catch (x) {}
