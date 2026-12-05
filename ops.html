@@ -464,7 +464,7 @@
   if (token) api("/user").finally(function () { document.body.classList.remove("checking"); }).then(function (u) { if (u.login.toLowerCase() === OWNER.toLowerCase()) me = u.login; else token = ""; drawConn(); load(); setTimeout(route); }).catch(function () { token = ""; drawConn(); draw(); });
   drawConn(); draw();
   /* ======================= usage (GoatCounter) ======================= */
-  var GC = "https://eliorch.goatcounter.com/api/v0", GK = "mta-gc-token", days = 30, gtoken = "";
+  var GC = "https://eliorch.goatcounter.com/api/v0", GK = "mta-gc-token", GCACHE = "mta-gc-cache-", days = 30, gtoken = "";
   try { gtoken = localStorage.getItem(GK) || ""; } catch (e) {}
   var SITE_OF = {}; SITES.forEach(function (s) { SITE_OF[s[0]] = s; });
   /* GoatCounter allows 4 API requests a second, and the browser adds a pre-check (OPTIONS) before each call,
@@ -508,33 +508,60 @@
   }
   /* first choice: ask through the report relay (Google's servers call GoatCounter, so nothing in the browser can block it) */
   var RELAY = "https://script.google.com/macros/s/AKfycbwe0X00W-l6fK2QrrsSmIme9NGE5iyO9IVR74VXYEeWYvLWF1RqNjhX4MqAW5wXkt47rg/exec";
-  var relayMode = null, relayOld = false;
+  var relayOld = false;
   /* gserver: true once the relay answers with its own stored GoatCounter key (GC_TOKEN), unlocked by the GitHub key */
   var gserver = null, gwhy = "";
+  /* Relay calls go one at a time with a short gap, and a call that fails for a passing reason
+     (no answer, a Google error page, an exception inside the relay) is retried, so one hiccup
+     no longer breaks the whole tab. The page never falls back to calling GoatCounter directly
+     unless the relay itself is unreachable, because the browser blocks the direct route. */
+  var rq = Promise.resolve(), KNOWN = { "not-owner": 1, "no-gc-token": 1, "missing fields": 1 };
+  function relayOnce(body) {
+    return fetch(RELAY, { method: "POST", body: JSON.stringify(body) })
+      .then(function (r) {
+        return r.text().then(function (txt) {
+          try { return JSON.parse(txt); } catch (e) {
+            var x = new Error("שירות השליחה בגוגל החזיר דף שגיאה במקום נתונים (" + r.status + ")"); x.transient = true; throw x;
+          }
+        });
+      }, function () { var x = new Error("שירות השליחה בגוגל לא ענה"); x.transient = true; x.net = true; throw x; })
+      .then(function (j) {
+        if (j.results) return j;
+        var code = String(j.error || "");
+        var o = new Error(code || "תשובה לא צפויה משירות השליחה"); o.code = code; o.old = true;
+        if (code === "missing fields") relayOld = true;          /* the oldest relay, with no stats at all */
+        if (!KNOWN[code]) { o.transient = true; o.message = "שגיאה זמנית בשירות השליחה בגוגל: " + code; }
+        throw o;
+      });
+  }
   function viaRelay(path) {
     var body = { action: "stats", paths: [path.replace(/^\//, "")] };
     if (gtoken) body.gc = gtoken; else body.gh = token;
-    return fetch(RELAY, { method: "POST", body: JSON.stringify(body) })
-      .then(function (r) { return r.json(); })
-      .then(function (j) {
-        if (!body.gc && !(j.version >= 3)) { relayOld = true; var o0 = new Error("old relay"); o0.old = true; throw o0; }
-        if (!j.results) {
-          var o = new Error(j.error || "old relay"); o.old = true; o.code = j.error || "";
-          if (!j.version || j.version < 3) relayOld = true;
-          throw o;
-        }
-        var x = j.results[0];
-        if (x.status === 200) return JSON.parse(x.body);
-        var m = ""; try { m = JSON.parse(x.body).error || ""; } catch (e) {}
-        var e2 = gerr(x.status, m); e2.status = x.status; throw e2;
-      });
+    var run = rq.then(function () {
+      var tries = 0;
+      function attempt() {
+        return relayOnce(body).then(function (j) {
+          var x = j.results[0];
+          if (x.status === 200) return JSON.parse(x.body);
+          var m = ""; try { m = JSON.parse(x.body).error || ""; } catch (e) {}
+          var e2 = gerr(x.status, m); e2.status = x.status;
+          if (x.status === 429 || x.status >= 500) e2.transient = true;
+          throw e2;
+        }).catch(function (e) {
+          if (!e.transient || ++tries > 3) throw e;
+          return wait(1500 * tries).then(attempt);
+        });
+      }
+      return attempt();
+    });
+    rq = run.then(function () { return wait(250); }, function () { return wait(250); });
+    return run;
   }
   function gapi(path) {
     if (!gtoken) return viaRelay(path);   /* no key in this browser: only the relay's stored key can answer */
-    if (relayMode === false) return gdirect(path);
-    return viaRelay(path).then(function (v) { relayMode = true; return v; }, function (e) {
-      if (e.status) throw e;                 /* GoatCounter itself answered with an error: show it */
-      relayMode = false; return gdirect(path);
+    return viaRelay(path).catch(function (e) {
+      if (!e.net && !relayOld) throw e;     /* the relay answered: its error is the real one */
+      return gdirect(path).catch(function () { throw e; });
     });
   }
   function gfail(el, e) {
@@ -595,7 +622,7 @@
   function siteOf(path) { var s = (path || "").split("/")[1] || "main"; return SITE_OF[s] || null; }
   function loadG() {
     if (!gtoken && !gserver) { ["#kpis", "#chart", "#sites", "#pages"].forEach(function (s) { $(s).innerHTML = ""; }); return; }
-    $("#gstatus").textContent = "טוען…";
+    $("#gstatus").textContent = "טוען…"; var d0 = days;
     var end = Date.now(), start = end - days * 864e5, pstart = start - days * 864e5;
     var q = "start=" + iso(start) + "&end=" + iso(end);
     var hits = [];
@@ -609,8 +636,20 @@
       gapi("/stats/total?" + q),
       gapi("/stats/total?start=" + iso(pstart) + "&end=" + iso(start)).catch(function () { return null; }),
       page([])
-    ]).then(function (res) { renderG(res[0], res[1], hits); $("#gstatus").textContent = "עודכן " + new Date().toLocaleTimeString("he-IL", { hour: "2-digit", minute: "2-digit" }); })
-      .catch(function (e) { gfail($("#gstatus"), e); });
+    ]).then(function (res) {
+      renderG(res[0], res[1], hits);
+      $("#gstatus").textContent = "עודכן " + new Date().toLocaleTimeString("he-IL", { hour: "2-digit", minute: "2-digit" });
+      try { localStorage.setItem(GCACHE + d0, JSON.stringify({ at: Date.now(), tot: res[0], prev: res[1], hits: hits })); } catch (e) {}
+    }).catch(function (e) {
+      /* keep showing the last numbers that did load, and say plainly that this refresh failed */
+      var c = null; try { c = JSON.parse(localStorage.getItem(GCACHE + d0) || "null"); } catch (x) {}
+      if (c && d0 === days) {
+        renderG(c.tot, c.prev, c.hits);
+        var when = new Date(c.at).toLocaleString("he-IL", { day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit" });
+        e = new Error("מוצגים הנתונים מ־" + when + ". הרענון עכשיו נכשל: " + e.message);
+      }
+      gfail($("#gstatus"), e);
+    });
   }
   function fmt(n) { return Number(n || 0).toLocaleString("he-IL"); }
   function series(stats) { return (stats || []).map(function (s) { return [s.day, s.daily || 0]; }); }
