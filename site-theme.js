@@ -29,6 +29,7 @@
     crypto: { short: "קריפטו", icon: "🔐", name: "מבוא לקריפטוגרפיה שימושית", who: "ד״ר יותם אשכנזי", sem: "סמסטר א׳ · שנה ג׳", sum: "cryptosum" },
     comp:   { short: "חישוביות", icon: "♾️", name: "חישוביות", who: "פרופ׳ עופר אריאלי", sem: "סמסטר א׳ · שנה ג׳", sum: "computsum", que: "computque" },
     dl:     { short: "למידה עמוקה", icon: "🧠", name: "למידה עמוקה", num: "14219201", who: "פרופ׳ ראיד סעאבנה", sem: "סמסטר א׳ · שנה ג׳", sum: "dlsum" },
+    nlp:    { short: "עיבוד שפה", icon: "💬", name: "עיבוד שפה טבעית", num: "145005", who: "ד״ר אלה רבינוביץ׳", sem: "סמסטר א׳ · שנה ג׳", sum: "nlpsum", que: "nlpque" },
   };
   /* ---- the side menu of every summary site: chapters first, then reference sheets, then exercises ----
      each group: [title, [[label, href], ...]]; "ex" on a chapter = its exercise page (linked at the end of the chapter) */
@@ -88,6 +89,10 @@
     dl: [
       ["נושאים", [["1 · מודל הלמידה ושיטת הפתרון", "basics.html"], ["2 · מהנוירון לרשת", "neuron.html"], ["3 · הכללה, דאטה וייצוג", "data.html"], ["4 · fastai", "fastai.html"], ["5 · אימון נוירון ממאפס", "scratch.html"], ["6 · PyTorch: טנזורים ו-autograd", "pytorch.html"], ["7 · PyTorch: בניית רשת ואימון", "pytorch-nn.html"], ["8 · סינון שיתופי ומערכות המלצה", "cf.html"], ["9 · רשתות קונבולוציה (CNN)", "cnn.html"]]],
       ["חזרה", [["10 · חזרה ותרגול", "practice.html"]]]
+    ],
+    nlp: [
+      ["נושאים", [["1 · מבוא ויסודות הסתברות", "intro.html"], ["2 · טקסט, טוקנים וחוקי השפה", "text.html"], ["3 · מרחק עריכה מינימלי", "med.html"], ["4 · מודלי שפה n-gram", "ngram.html"], ["5 · סיווג טקסטים ו-Naive Bayes", "nb.html"], ["6 · ייצוג מסמכים, TF-IDF והערכה", "vectors.html"], ["7 · תיוג חלקי דיבר ו-HMM", "pos.html"], ["8 · סמנטיקה וקטורית ו-word2vec", "semantics.html"], ["9 · ניתוח תחבירי", "parsing.html"], ["10 · מודלי שפה מבוססי רשתות", "neural.html"]]],
+      ["חזרה ומבחנים", [["מבחני אמצע קודמים, פתורים", "exams.html"], ["דף נוסחאות לבוחן", "formulas.html"]]]
     ],
   };
   /* each family's own side menu and menu buttons, hidden in favour of the shared menu */

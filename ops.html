@@ -178,7 +178,8 @@
     ["osque", "os", "מערכות הפעלה · תרגול"], ["ossum", "os", "מערכות הפעלה · סיכום"],
     ["dbsum", "db", "בסיסי נתונים"], ["cryptosum", "crypto", "קריפטוגרפיה"],
     ["computque", "comp", "חישוביות · תרגול"], ["computsum", "comp", "חישוביות · סיכום"],
-    ["dlsum", "dl", "למידה עמוקה"], ["main", "home", "דף הבית"]
+    ["dlsum", "dl", "למידה עמוקה"],
+    ["nlpque", "nlp", "עיבוד שפה · תרגול"], ["nlpsum", "nlp", "עיבוד שפה · סיכום"], ["main", "home", "דף הבית"]
   ];
   var SITE = {}; SITES.forEach(function (s) { SITE[s[0]] = s; });
   /* where each practice site keeps its questions (the editor rewrites these files) */
@@ -186,7 +187,8 @@
     comque: { path: "questions.js", var: "QUESTIONS", list: function (d) { return d; } },
     mlque: { path: "questions.js", var: "QUESTIONS", list: function (d) { return d; }, open: { path: "open_questions.js", var: "OPEN_QUESTIONS", list: function (d) { return d; } } },
     osque: { path: "bank.js", var: "BANK", list: function (d) { return d.questions; } },
-    computque: { path: "bank.js", var: "BANK", list: function (d) { return d.questions; } }
+    computque: { path: "bank.js", var: "BANK", list: function (d) { return d.questions; } },
+    nlpque: { path: "bank.js", var: "BANK", list: function (d) { return d.questions; } }
   };
   var STAGES = [["new", "חדשים"], ["working", "בטיפול"], ["claude", "אצל Claude"], ["done", "סגורים"]];
   var TK = "mta-gh-token", token = "", me = null, all = [], filter = "all";

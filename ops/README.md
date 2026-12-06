@@ -34,7 +34,7 @@ GitHub → Settings → Developer settings → Fine-grained tokens → Generate 
 
 ### 4. טוקן לעמוד התפעול
 טוקן Fine-grained נוסף, רק לדפדפן שלך:
-- Repositories: `ops-inbox`, `comque`, `mlque`, `osque`, `computque`
+- Repositories: `ops-inbox`, `comque`, `mlque`, `osque`, `computque`, `nlpque`
 - Contents: **Read and write**
 
 מדביקים אותו בעמוד התפעול. הוא נשמר רק בדפדפן הזה.
@@ -59,6 +59,7 @@ GitHub → Settings → Developer settings → Fine-grained tokens → Generate 
 | mlque | `questions.js`, ושאלות פתוחות ב־`open_questions.js` |
 | osque | `bank.js` (`window.BANK.questions`) |
 | computque | `bank.js` (`window.BANK.questions`) |
+| nlpque | `bank.js` (`window.BANK.questions`) |
 
 הקבצים שמורים כ־JSON תקין אחרי ההשמה, כדי שהעורך יוכל לקרוא ולכתוב אותם בלי לשבור כלום.
 
