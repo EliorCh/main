@@ -405,3 +405,42 @@ html[data-mta-theme="dark"] .mta-srch-in{background:#1c1b18;color:#e7e5e4;border
 html[data-mta-theme="dark"] .mta-srch-res li a{color:#e7e5e4}
 html[data-mta-theme="dark"] .mta-srch-res li.on a,html[data-mta-theme="dark"] .mta-srch-res li a:hover{background:rgba(255,255,255,.08)}
 @media print{.mta-srch-fab,.mta-menu-search{display:none}}
+
+/* ---------- 10. One reading style on every summary site (chosen together, Dec 2026) ---------- */
+/* 10a. Text: same weight on every site (no thin "antialiased" rendering on Mac), same size */
+html[data-fam] body,html[data-fam] body *{-webkit-font-smoothing:auto!important;-moz-osx-font-smoothing:auto!important}
+html[data-fam="db"] main :is(p,li){font-size:17px}
+/* 10b. Code: JetBrains Mono everywhere, and ">=" stays ">=" (no ligatures that turn it into "≥") */
+html[data-fam] :is(code,pre,kbd,samp,.term,pre.sqlcode,.kwc,.sxed textarea,.play textarea,.pred textarea,.splschema){font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace!important}
+html[data-fam] :is(code,pre,kbd,samp,.term,textarea){font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
+html[data-fam="os"]{--f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
+/* 10c. Formulas on their own line sit on a soft gray band (works on white and inside colored boxes) */
+html[data-fam] .katex-display,html[data-fam] .fx.math{display:block;background:rgba(28,25,23,.05);border-radius:8px;padding:10px 14px;margin:16px 0!important;box-shadow:none}
+html[data-fam] .katex-display>.katex{display:block;text-align:center}
+html[data-mta-theme="dark"][data-fam] :is(.katex-display,.fx.math){background:rgba(255,255,255,.07)}
+/* 10d. Previous / next chapter */
+.mta-pager{display:flex;justify-content:space-between;align-items:stretch;gap:12px;margin:48px 0 8px;padding-top:22px;border-top:1px solid #e7e5e0;direction:rtl;font-family:"Assistant",-apple-system,sans-serif;clear:both}
+.mta-pager a{display:flex;flex-direction:column;gap:3px;flex:0 1 48%;box-sizing:border-box;text-decoration:none!important;padding:12px 16px;border:1px solid #e7e5e0;border-radius:10px;background:#fffefa;text-align:right;transition:border-color .15s,box-shadow .15s}
+.mta-pager a:hover{border-color:var(--mta-acc);box-shadow:0 2px 10px rgba(60,55,50,.08)}
+.mta-pager a.next{margin-inline-start:auto;text-align:left}
+.mta-pager .dir{font-size:12.5px;font-weight:600;color:#78716c;line-height:1.4}
+.mta-pager .nm{font-size:15px;font-weight:700;color:var(--mta-acc);line-height:1.35}
+@media (max-width:560px){.mta-pager{flex-direction:column}.mta-pager a{flex-basis:auto}.mta-pager a.next{margin-inline-start:0}}
+@media print{.mta-pager{display:none}}
+/* 10e. The text column: about 780px of text per line, and the column sits in the middle of the free space
+   (text stays right-aligned inside it), whether the side menu is open or folded away */
+html.mta-has-menu[data-fam="ind"] .app>main{max-width:900px!important;margin-inline:auto!important;width:100%;box-sizing:border-box}
+html.mta-has-menu[data-fam="rail"] .col{max-width:840px!important;margin-inline:auto!important}
+html.mta-has-menu[data-fam="os"] .wrap>main{max-width:880px;margin-inline:auto}
+html.mta-has-menu[data-fam="os"] main p{max-width:none}
+html.mta-has-menu[data-fam="cr"] main{max-width:880px!important;margin-inline:auto!important}
+html.mta-has-menu[data-fam="db"]:not(.proto) main .wrap{max-width:900px!important;margin-inline:auto!important;box-sizing:border-box}
+html.mta-has-menu[data-fam="db"]:not(.proto) main>header.chap{max-width:900px;margin-inline:auto;box-sizing:border-box}
+/* a formula box that already has its own band: no second band inside it */
+html[data-fam] .fx .katex-display{background:none;padding:0;margin:0!important}
+/* 10f. Databases: relational algebra and other math written as text uses the same math font as KaTeX on the other sites
+   (it used to ask for "Cambria Math", which a Mac does not have, so it showed in Times New Roman) */
+@font-face{font-family:"MTA Math";src:url("https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Main-Regular.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"MTA Math";font-weight:700;src:url("https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Main-Bold.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"MTA Math";src:url("https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Math-Italic.woff2") format("woff2");unicode-range:U+03B1-03C9,U+03D1,U+03D5,U+03F5;font-display:swap}
+html[data-fam="db"] :is(code.xp:not(.mta-sql),.xpr,.icx,.opsym){font-family:"MTA Math","STIX Two Math","Cambria Math","Times New Roman",serif!important;font-variant-ligatures:none}

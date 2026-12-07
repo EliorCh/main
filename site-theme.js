@@ -548,6 +548,50 @@
     a.innerHTML = "<b>✎ סיימת את הפרק?</b> <span>לתרגיל של הפרק, עם שאלות ופתרונות ←</span>";
     host.appendChild(a);
   }
+  /* previous / next chapter, in the order of the shared menu (one look on every summary site) */
+  function pagerLabel(t) { var m = /^(\d+)\s+·\s+(.*)$/.exec(t); return m ? "פרק " + m[1] + " · " + m[2] : t; }
+  function pagerHtml(prev, next) {
+    var h = "";
+    if (prev) h += '<a class="prev" href="' + hrefOf(prev[1]) + '"><span class="dir">→ הקודם</span><span class="nm">' + esc(pagerLabel(prev[0])) + "</span></a>";
+    if (next) h += '<a class="next" href="' + hrefOf(next[1]) + '"><span class="dir">הבא ←</span><span class="nm">' + esc(pagerLabel(next[0])) + "</span></a>";
+    return h;
+  }
+  function pagers() {
+    var menu = SUMMARY_FAMS[cfg.fam] && MENUS[cfg.course]; if (!menu) return;
+    var flat = []; menu.forEach(function (g) { g[1].forEach(function (it) { flat.push(it); }); });
+    document.querySelectorAll(".pager:not(.mta-pager), .chap-nav").forEach(function (e) { if (!e.closest(".mta-menu")) e.classList.add("mta-hidden"); });
+    function place(host, it, before) {
+      var i = flat.indexOf(it); if (i < 0 || !host) return;
+      var nav = host.querySelector(":scope > .mta-pager");
+      if (!nav) { nav = document.createElement("nav"); nav.className = "mta-pager"; nav.setAttribute("aria-label", "מעבר בין פרקים"); }
+      nav.innerHTML = pagerHtml(flat[i - 1], flat[i + 1]);
+      if (before && before.parentNode === host) host.insertBefore(nav, before); else if (nav.parentNode !== host) host.appendChild(nav);
+    }
+    /* one-page courses (computability): every chapter section gets its own */
+    flat.forEach(function (it) {
+      if (it[1].charAt(0) !== "#") return;
+      var sec = document.querySelector(it[1]); if (!sec || !sec.matches("section, .chapter")) return;
+      var old = sec.querySelector(":scope > .pager"); place(sec, it, old);
+    });
+    var cur = currentItem(menu);
+    if (!cur || cur[1].charAt(0) === "#") return;
+    var old = document.querySelector(".mta-hidden.pager, .mta-hidden.chap-nav");
+    var host = old ? old.parentNode : (document.querySelector("main .wrap") || document.querySelector("main") || document.querySelector(".wrap"));
+    place(host, cur, old);
+    var ex = document.querySelector(".mta-ex-link"), nav = host && host.querySelector(":scope > .mta-pager");
+    if (ex && nav && ex.parentNode === host) host.insertBefore(ex, nav);
+  }
+  /* databases: a short <code class="xp"> is either math (σ, π, A→B) or a bit of SQL; SQL keeps the code font */
+  var SQL_RE = /\b(select|from|where|group\s+by|order\s+by|having|insert|update|delete|create|join|distinct|values|union|intersect|except|exists|count|avg|like|between)\b/i;
+  function markSql(scope) {
+    if (cfg.fam !== "db") return;
+    (scope || document).querySelectorAll("code.xp:not(.mta-sql)").forEach(function (c) { if (SQL_RE.test(c.textContent)) c.classList.add("mta-sql"); });
+  }
+  function watchSql() {
+    if (cfg.fam !== "db" || !window.MutationObserver) return;
+    var t = 0;
+    new MutationObserver(function () { clearTimeout(t); t = setTimeout(function () { markSql(); }, 80); }).observe(document.body, { childList: true, subtree: true });
+  }
   function hideOld() {
     var sel = OLD_MENU[cfg.fam]; if (!sel || !SUMMARY_FAMS[cfg.fam] || !MENUS[cfg.course]) return;
     document.querySelectorAll(sel).forEach(function (e) { e.classList.add("mta-old-menu"); });
@@ -634,6 +678,8 @@
     homeGrid();
     hideOld();
     buildMenu();
+    pagers();
+    markSql(); watchSql();
     searchBoot();
     resizer();
     topbar();
