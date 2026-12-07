@@ -15,12 +15,17 @@ To change a course color, edit its line in section 1 of `site-theme.css`.
 
 The theme can't fix these in CSS: they are about how the HTML is written. Each rule comes from a bug that shipped.
 
+0. **Mark it while writing, not afterwards.** Whoever writes the sentence knows where it ends; a script run later
+   only guesses from characters. Wrap every English token and formula as you write it (in build scripts with helpers
+   like `B('RE')` and `S('R ⊆ RE')`), keep Hebrew punctuation outside the marks, and treat the auto-wrappers below
+   as checks whose every change is reviewed by eye.
 1. **One LTR run per English token, never across punctuation.** Wrap each English word or symbol in its own
    `<bdi dir="ltr">`. A run that spans a sentence end or a list comma flips the order of the sentence:
    - wrong: `R בתוך <bdi dir="ltr">RE. HALT</bdi> ב-RE` (the end of one sentence and the start of the next become one LTR block, so the period and the reading order come out wrong)
    - right: `R בתוך <bdi dir="ltr">RE</bdi>. <bdi dir="ltr">HALT</bdi> ב-RE`
    The auto-wrapper (`wrap_bidi.py` in the study-guide skill, `renderText()` in the practice-site template)
-   makes this mistake on its own, so run the skill's `fix_merged_bidi.py` after it (or `splitMergedRuns()` in the template).
+   makes this mistake on its own when it is left to do the writing; `fix_merged_bidi.py` (or `splitMergedRuns()` in the
+   template) is the last safety net and must find nothing.
 2. **Claim and step labels are Hebrew; the formula comes after the colon.**
    - wrong: `<strong>טענה <span class="ltr nw">1, R ⊆ RE ∩ coRE</span>:</strong>`
    - wrong: `<strong><span class="ltr nw">R ⊆ coRE</span>:</strong>` (a formula as a bold label)
