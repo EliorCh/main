@@ -10,3 +10,26 @@
 Each site declares only which course it is, e.g.
 `<script src="../main/site-theme.js" data-course="os" data-fam="os" data-footer="main"></script>`.
 To change a course color, edit its line in section 1 of `site-theme.css`.
+
+## Writing rules: Hebrew + English on every site
+
+The theme can't fix these in CSS: they are about how the HTML is written. Each rule comes from a bug that shipped.
+
+1. **One LTR run per English token, never across punctuation.** Wrap each English word or symbol in its own
+   `<bdi dir="ltr">`. A run that spans a sentence end or a list comma flips the order of the sentence:
+   - wrong: `R בתוך <bdi dir="ltr">RE. HALT</bdi> ב-RE` (the end of one sentence and the start of the next become one LTR block, so the period and the reading order come out wrong)
+   - right: `R בתוך <bdi dir="ltr">RE</bdi>. <bdi dir="ltr">HALT</bdi> ב-RE`
+   The auto-wrapper (`wrap_bidi.py` in the study-guide skill, `renderText()` in the practice-site template)
+   makes this mistake on its own, so run the skill's `fix_merged_bidi.py` after it (or `splitMergedRuns()` in the template).
+2. **Claim and step labels are Hebrew; the formula comes after the colon.**
+   - wrong: `<strong>טענה <span class="ltr nw">1, R ⊆ RE ∩ coRE</span>:</strong>`
+   - wrong: `<strong><span class="ltr nw">R ⊆ coRE</span>:</strong>` (a formula as a bold label)
+   - right: `<strong>טענה 1:</strong> <span class="ltr nw">R ⊆ RE ∩ coRE</span>.`
+3. **Colons go inside the bold label:** `<strong>הוכחה:</strong>`, not `<strong>הוכחה</strong>:`.
+4. **No Hebrew inside a formula block** (`.f` / KaTeX). Explain in a Hebrew line above or below it.
+   A long chain of `⟹` goes on separate lines in a `.f fl` block instead of wrapping mid-line.
+5. **Arrows in Hebrew prose are `←`.** `→` only inside an LTR span, and never `⇒`/`⇐` in prose.
+6. **Diagrams must agree with their caption:** every element sits in the region the text says it belongs to,
+   and the diagram's title doesn't reuse a symbol that also appears as an element inside it.
+
+Check every change by looking at the rendered page, not the source: bidi bugs are invisible in the HTML.
