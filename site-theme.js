@@ -69,7 +69,7 @@
       ["חומרי עזר", [["דף נוסחאות", "formulas.html"], ["Cheat sheet ומילון מושגים", "cheat-sheet.html"]]],
     ],
     os: [
-      ["פרקים", [["1 · מבוא", "intro.html"], ["2 · סביבת העבודה", "workenv.html"], ["3 · תהליכים", "processes.html"], ["4 · תזמון", "scheduling.html"], ["5 · זומבים וסיגנלים", "signals.html"], ["6 · הפניות וצינורות", "redir.html"], ["7 · זיכרון וירטואלי", "vmem.html"], ["8 · מקביליות: חוטים ומנעולים", "threads.html"]]],
+      ["פרקים", [["1 · מבוא", "intro.html"], ["2 · סביבת העבודה", "workenv.html"], ["3 · תהליכים", "processes.html"], ["4 · תזמון", "scheduling.html"], ["5 · זומבים וסיגנלים", "signals.html"], ["6 · הפניות וצינורות", "redir.html"], ["7 · זיכרון וירטואלי", "vmem.html"], ["8 · מקביליות: חוטים ומנעולים", "threads.html"], ["9 · סנכרון", "sync.html"]]],
       ["העשרה", [["מעבדת עץ תהליכים: fork, exec, wait", "forklab.html"], ["חישובי זיכרון וירטואלי", "vmcalc.html"], ["מעבדת קוד: מה כל קוד עושה ולמה", "codes.html"]]],
     ],
     db: [
