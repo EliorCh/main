@@ -87,7 +87,8 @@
       ["תרגילים ומטלות", [["מטלה 1 · מפת עזרה", "#hw1"], ["מטלה 1 · פתרון מלא", "#hw1sol"]]],
     ],
     dl: [
-      ["נושאים", [["1 · מודל הלמידה ושיטת הפתרון", "basics.html"], ["2 · מהנוירון לרשת", "neuron.html"], ["3 · הכללה, דאטה וייצוג", "data.html"], ["4 · fastai", "fastai.html"], ["5 · אימון נוירון ממאפס", "scratch.html"], ["6 · PyTorch: טנזורים ו-autograd", "pytorch.html"], ["7 · PyTorch: בניית רשת ואימון", "pytorch-nn.html"], ["8 · סינון שיתופי ומערכות המלצה", "cf.html"], ["9 · רשתות קונבולוציה (CNN)", "cnn.html"]]],
+      ["נושאים", [["1 · מודל הלמידה ושיטת הפתרון", "basics.html"], ["2 · מהנוירון לרשת", "neuron.html"], ["3 · הכללה, דאטה וייצוג", "data.html"], ["4 · fastai", "fastai.html"], ["5 · אימון נוירון ממאפס", "scratch.html"], ["6 · PyTorch: טנזורים ו-autograd", "pytorch.html"], ["7 · PyTorch: בניית רשת ואימון", "pytorch-nn.html"], ["8 · סינון שיתופי ומערכות המלצה", "cf.html"]]],
+      ["רשתות קונבולוציה (CNN)", [["9.1 · היסודות: פילטר, גודל ו-LeNet", "cnn.html"], ["9.2 · היפר-פרמטרים לעומק", "cnn-hyper.html"], ["9.3 · שכבות נוספות וארכיטקטורה", "cnn-layers.html"], ["9.4 · איך CNN לומדת", "cnn-train.html"], ["9.5 · קוד: NumPy ו-PyTorch", "cnn-code.html"], ["9.6 · ארכיטקטורות ויישומים", "cnn-arch.html"]]],
       ["חזרה", [["10 · חזרה ותרגול", "practice.html"]]]
     ],
     nlp: [
