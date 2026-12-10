@@ -228,6 +228,13 @@ html[data-fam="osq"] header.top nav.tabs a.ext{border-color:rgba(255,255,255,.6)
 .mta-menu-secs a{padding:4px 10px;border-radius:6px;font-size:13.5px;color:rgba(255,255,255,.62)}
 .mta-menu-secs a:hover{color:#fff;background:rgba(255,255,255,.07)}
 .mta-menu-secs a.on{color:#fff;background:rgba(255,255,255,.12);font-weight:700;box-shadow:inset -3px 0 0 var(--mta-hi)}
+/* split chapters: parent + nested parts */
+.mta-menu-parent::after{content:"‹";float:left;opacity:.5;transition:transform .15s}
+.mta-menu-parent.open{color:#fff;font-weight:700}
+.mta-menu-parent.open::after{transform:rotate(-90deg)}
+.mta-menu-kids{margin:2px 0 8px;margin-inline-start:12px;padding-inline-start:6px;border-inline-start:2px solid rgba(255,255,255,.14)}
+.mta-menu-kids .mta-menu-item{font-size:14px;padding:5px 10px}
+.mta-menu-kids .mta-menu-secs{margin-inline-start:8px}
 .mta-side-home{display:flex;align-items:center;justify-content:center;gap:6px;margin:26px 6px 4px;padding:9px 12px;border-radius:10px;
   border:1.5px solid rgba(255,255,255,.35);color:#fff!important;font-weight:700;background:rgba(255,255,255,.06)}
 .mta-menu-que + .mta-side-home{margin-top:10px}

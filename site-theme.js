@@ -69,7 +69,9 @@
       ["חומרי עזר", [["דף נוסחאות", "formulas.html"], ["Cheat sheet ומילון מושגים", "cheat-sheet.html"]]],
     ],
     os: [
-      ["פרקים", [["1 · מבוא", "intro.html"], ["2 · סביבת העבודה", "workenv.html"], ["3 · תהליכים", "processes.html"], ["4 · תזמון", "scheduling.html"], ["5 · זומבים וסיגנלים", "signals.html"], ["6 · הפניות וצינורות", "redir.html"], ["7 · זיכרון וירטואלי", "vmem.html"], ["8 · מקביליות: חוטים ומנעולים", "threads.html"], ["9 · סנכרון", "sync.html"]]],
+      ["תהליכים", [["1 · מבוא", "intro.html"], ["2 · סביבת העבודה", "workenv.html", [["2.1 · VM, טרמינל ופקודות", "workenv.html"], ["2.2 · סקריפטים, הפניות והרשאות", "scripts.html"], ["2.3 · בדיקה והגשה", "submit.html"]]], ["3 · תהליכים", "processes.html", [["3.1 · תהליך ו-context switch", "processes.html"], ["3.2 · fork, wait ו-exec", "fork.html"], ["3.3 · קריאות מערכת ו-shell", "shell.html"]]], ["4 · תזמון", "scheduling.html"], ["5 · זומבים וסיגנלים", "signals.html", [["5.1 · ספירת תהליכים ופלטים", "signals.html"], ["5.2 · יתומים, זומבים וסיגנלים", "zombies.html"], ["5.3 · חזית, רקע ואיסוף זומבים", "background.html"]]], ["6 · הפניות וצינורות", "redir.html", [["6.1 · exec וקבצים", "redir.html"], ["6.2 · dup2 ו-pipe", "pipes.html"]]], ["📌 סיכום: תהליכים", "sum-processes.html"]]],
+      ["זיכרון וירטואלי", [["7 · זיכרון וירטואלי", "vmem.html", [["7.1 · למה זיכרון וירטואלי, ו-segmentation", "vmem.html"], ["7.2 · Paging ותרגום כתובת", "paging.html"], ["7.3 · TLB וטבלה רב-שלבית", "tlb.html"], ["7.4 · חישובי גדלים", "vmsize.html"], ["7.5 · Swapping ו-page fault", "swap.html"], ["7.6 · מדיניות החלפת דפים", "replace.html"]]], ["📌 סיכום: זיכרון וירטואלי", "sum-vmem.html"]]],
+      ["מקביליות וסנכרון", [["8 · מקביליות", "threads.html", [["8.1 · חוטים", "threads.html"], ["8.2 · יצירה, join וסיום חוט", "pthreads.html"], ["8.3 · Race condition ומנעולים", "locks.html"], ["8.4 · פקודות אטומיות ו-ticket lock", "atomic.html"], ["8.5 · ביצועים: cache, TTAS ו-ALock", "lockperf.html"]]], ["9 · סנכרון", "sync.html", [["9.1 · מנעול קוראים-כותבים", "sync.html"], ["9.2 · משתני תנאי ויצרן-צרכן", "condvars.html"]]], ["📌 סיכום: מקביליות", "sum-concurrency.html"]]],
       ["העשרה", [["מעבדת עץ תהליכים: fork, exec, wait", "forklab.html"], ["חישובי זיכרון וירטואלי", "vmcalc.html"], ["מעבדת קוד: מה כל קוד עושה ולמה", "codes.html"]]],
     ],
     db: [
@@ -87,9 +89,10 @@
       ["תרגילים ומטלות", [["מטלה 1 · מפת עזרה", "#hw1"], ["מטלה 1 · פתרון מלא", "#hw1sol"]]],
     ],
     dl: [
-      ["נושאים", [["1 · מודל הלמידה ושיטת הפתרון", "basics.html"], ["2 · מהנוירון לרשת", "neuron.html"], ["3 · הכללה, דאטה וייצוג", "data.html"], ["4 · fastai", "fastai.html"], ["5 · אימון נוירון ממאפס", "scratch.html"], ["6 · PyTorch: טנזורים ו-autograd", "pytorch.html"], ["7 · PyTorch: בניית רשת ואימון", "pytorch-nn.html"], ["8 · סינון שיתופי ומערכות המלצה", "cf.html"]]],
-      ["רשתות קונבולוציה (CNN)", [["9.1 · היסודות: פילטר, גודל ו-LeNet", "cnn.html"], ["9.2 · היפר-פרמטרים לעומק", "cnn-hyper.html"], ["9.3 · שכבות נוספות וארכיטקטורה", "cnn-layers.html"], ["9.4 · איך CNN לומדת", "cnn-train.html"], ["9.5 · קוד: NumPy ו-PyTorch", "cnn-code.html"], ["9.6 · ארכיטקטורות ויישומים", "cnn-arch.html"]]],
-      ["חזרה", [["10 · חזרה ותרגול", "practice.html"]]]
+      ["יסודות", [["1 · מודל הלמידה", "basics.html", [["1.1 · ארבעת הרכיבים ומושגים", "basics.html"], ["1.2 · ארבע תצוגות ושיטת 7 הצעדים", "method.html"]]], ["2 · מהנוירון לרשת", "neuron.html", [["2.1 · הפרספטרון", "neuron.html"], ["2.2 · מרגרסיה לוגיסטית לרשת", "network.html"]]], ["3 · הכללה, דאטה וייצוג", "data.html", [["3.1 · הכללה ורגולריזציה", "data.html"], ["3.2 · ייצוג", "representation.html"]]], ["4 · fastai", "fastai.html", [["4.1 · צינור fastai מלא", "fastai.html"], ["4.2 · DataBlock, Learners ותרגיל 1", "datablock.html"]]], ["5 · אימון נוירון ממאפס", "scratch.html", [["5.1 · רגרסיה ממאפס", "scratch.html"], ["5.2 · סיווג בינארי", "cls.html"], ["5.3 · וקטוריזציה ו-broadcasting", "vectorize.html"]]], ["📌 סיכום: יסודות", "sum-basics.html"]]],
+      ["PyTorch ומערכות המלצה", [["6 · PyTorch: טנזורים ו-autograd", "pytorch.html", [["6.1 · טנזורים", "pytorch.html"], ["6.2 · autograd", "autograd.html"]]], ["7 · PyTorch: בניית רשת ואימון", "pytorch-nn.html", [["7.1 · מודל ושכבות", "pytorch-nn.html"], ["7.2 · Loss, אופטימייזר ולולאת אימון", "training.html"], ["7.3 · ארבע רשתות מלאות", "nets.html"]]], ["8 · סינון שיתופי", "cf.html", [["8.1 · הבעיה: מטריצה עם חורים", "cf.html"], ["8.2 · פירוק מטריצה", "mf.html"], ["8.3 · הטיות, רגולריזציה ו-nn.Embedding", "biased.html"], ["8.4 · CF מבוסס שכנים ומדדי דמיון", "neighbors.html"], ["8.5 · משוב מרומז, Neural CF והערכה", "cf-more.html"]]], ["📌 סיכום: PyTorch והמלצות", "sum-pytorch.html"]]],
+      ["רשתות קונבולוציה (CNN)", [["9 · יסודות CNN", "cnn.html", [["9.1 · פילטר וקונבולוציה", "cnn.html"], ["9.2 · גודל שכבה, padding וערוצים", "cnn-size.html"], ["9.3 · Pooling, שיתוף משקלים ו-LeNet-5", "cnn-pool.html"]]], ["10 · היפר-פרמטרים לעומק", "cnn-hyper.html", [["10.1 · Stride ו-padding לעומק", "cnn-hyper.html"], ["10.2 · Dilation, שדה קליטה וקונבולוציות מיוחדות", "cnn-dilation.html"], ["10.3 · ספירת פרמטרים ושאלות", "cnn-params.html"]]], ["11 · שכבות וארכיטקטורה", "cnn-layers.html", [["11.1 · אקטיבציה, BatchNorm וראש הסיווג", "cnn-layers.html"], ["11.2 · מבנה כללי ועלות חישובית", "cnn-arch-design.html"]]], ["12 · איך CNN לומדת", "cnn-train.html", [["12.1 · Cross-entropy ו-backprop", "cnn-train.html"], ["12.2 · אופטימייזרים, אתחול ואבחון", "cnn-optim.html"]]], ["13 · קוד CNN", "cnn-code.html", [["13.1 · קונבולוציה ב-NumPy", "cnn-code.html"], ["13.2 · CNN ב-PyTorch", "cnn-torch.html"]]], ["14 · ארכיטקטורות ויישומים", "cnn-arch.html", [["14.1 · ארכיטקטורות מפורסמות", "cnn-arch.html"], ["14.2 · דף נוסחאות ותרגילים", "cnn-review.html"]]], ["📌 סיכום: CNN", "sum-cnn.html"]]],
+      ["חזרה", [["חזרה ותרגול", "practice.html"]]]
     ],
     nlp: [
       ["נושאים", [["1 · מבוא ויסודות הסתברות", "intro.html"], ["2 · טקסט, טוקנים וחוקי השפה", "text.html"], ["3 · מרחק עריכה מינימלי", "med.html"], ["4 · מודלי שפה n-gram", "ngram.html"], ["5 · סיווג טקסטים ו-Naive Bayes", "nb.html"], ["6 · ייצוג מסמכים, TF-IDF והערכה", "vectors.html"], ["7 · תיוג חלקי דיבר ו-HMM", "pos.html"], ["8 · סמנטיקה וקטורית ו-word2vec", "semantics.html"], ["9 · ניתוח תחבירי", "parsing.html"], ["10 · מודלי שפה מבוססי רשתות", "neural.html"]]],
@@ -416,10 +419,10 @@
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function currentItem(menu) {
     var f = here(), h = location.hash, best = null;
-    menu.forEach(function (g) { g[1].forEach(function (it) {
+    menu.forEach(function (g) { g[1].forEach(function (top) { (Array.isArray(top[2]) ? top[2] : [top]).forEach(function (it) {   /* a split chapter: [label, href, [[part], ...]] */
       if (it[1].charAt(0) === "#") { if (h && (h === it[1] || (document.querySelector(h) && document.querySelector(h).closest && document.querySelector(h).closest("section.chapter") && "#" + document.querySelector(h).closest("section.chapter").id === it[1]))) best = it; }
       else if (it[1] === f) best = it;
-    }); });
+    }); }); });
     return best;
   }
   function secsOf(it) {
@@ -486,12 +489,23 @@
     h += '<a class="mta-menu-item' + (isHome ? " on" : "") + '" href="' + homeHref + '">דף הבית של הקורס</a>';
     menu.forEach(function (g) {
       h += '<div class="mta-menu-group">' + esc(g[0]) + "</div>";
-      g[1].forEach(function (it) {
+      function item(it, cls) {
         var on = it === cur;
-        h += '<a class="mta-menu-item' + (on ? " on" : "") + '" href="' + hrefOf(it[1]) + '">' + esc(it[0]) + "</a>";
+        h += '<a class="mta-menu-item' + cls + (on ? " on" : "") + '" href="' + hrefOf(it[1]) + '">' + esc(it[0]) + "</a>";
         if (on) {
           var ss = secsOf(it);
           if (ss.length) h += '<div class="mta-menu-secs">' + ss.map(function (s) { return '<a href="' + s[1] + '">' + esc(s[0]) + "</a>"; }).join("") + "</div>";
+        }
+      }
+      g[1].forEach(function (it) {
+        if (!Array.isArray(it[2])) { item(it, ""); return; }
+        /* a chapter split into parts: the parent, and its parts nested under it while you are in one of them */
+        var open = it[2].indexOf(cur) >= 0;
+        h += '<a class="mta-menu-item mta-menu-parent' + (open ? " open" : "") + '" href="' + hrefOf(it[1]) + '">' + esc(it[0]) + "</a>";
+        if (open) {
+          h += '<div class="mta-menu-kids">';
+          it[2].forEach(function (k) { item(k, " mta-menu-kid"); });
+          h += "</div>";
         }
       });
     });
