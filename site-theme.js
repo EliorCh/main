@@ -573,7 +573,9 @@
   }
   function pagers() {
     var menu = SUMMARY_FAMS[cfg.fam] && MENUS[cfg.course]; if (!menu) return;
-    var flat = []; menu.forEach(function (g) { g[1].forEach(function (it) { flat.push(it); }); });
+    var flat = []; menu.forEach(function (g) { g[1].forEach(function (it) {   /* split chapters: walk their parts in order */
+      if (Array.isArray(it[2])) it[2].forEach(function (k) { flat.push(k); }); else flat.push(it);
+    }); });
     document.querySelectorAll(".pager:not(.mta-pager), .chap-nav").forEach(function (e) { if (!e.closest(".mta-menu")) e.classList.add("mta-hidden"); });
     function place(host, it, before) {
       var i = flat.indexOf(it); if (i < 0 || !host) return;
