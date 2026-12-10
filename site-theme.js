@@ -101,8 +101,19 @@
       ["חזרה וחומרי עזר", [["📚 סיכום כללי: נוסחאות ומילון", "summary.html"], ["חזרה ותרגול", "practice.html"]]]
     ],
     nlp: [
-      ["נושאים", [["1 · מבוא ויסודות הסתברות", "intro.html"], ["2 · טקסט, טוקנים וחוקי השפה", "text.html"], ["3 · מרחק עריכה מינימלי", "med.html"], ["4 · מודלי שפה n-gram", "ngram.html"], ["5 · סיווג טקסטים ו-Naive Bayes", "nb.html"], ["6 · ייצוג מסמכים, TF-IDF והערכה", "vectors.html"], ["7 · תיוג חלקי דיבר ו-HMM", "pos.html"], ["8 · סמנטיקה וקטורית ו-word2vec", "semantics.html"], ["9 · ניתוח תחבירי", "parsing.html"], ["10 · מודלי שפה מבוססי רשתות", "neural.html"]]],
-      ["חזרה ומבחנים", [["מבחני אמצע קודמים, פתורים", "exams.html"], ["דף נוסחאות לבוחן", "formulas.html"]]]
+      ["נושאים", [["1 · מבוא ויסודות הסתברות", "intro.html"],
+        ["2 · טקסט, טוקנים וחוקי השפה", "text.html", [["2.1 · קורפוסים, נרמול וטוקנים", "text.html"], ["2.2 · חוק Zipf ו-BPE", "bpe.html"]]],
+        ["3 · מרחק עריכה מינימלי", "med.html"],
+        ["4 · מודלי שפה n-gram", "ngram.html", [["4.1 · מודל שפה ו-n-grams", "ngram.html"], ["4.2 · הערכה, החלקה ויצירה", "ngram-eval.html"]]],
+        ["📌 סיכום: טקסט ומודלי שפה", "sum-text.html"],
+        ["5 · סיווג טקסטים ו-Naive Bayes", "nb.html"],
+        ["6 · ייצוג מסמכים", "vectors.html", [["6.1 · term-document ו-TF-IDF", "vectors.html"], ["6.2 · הקטנת ממד והערכת מסווג", "dimred.html"]]],
+        ["7 · תיוג חלקי דיבר ו-HMM", "pos.html", [["7.1 · חלקי דיבר ושרשראות מרקוב", "pos.html"], ["7.2 · HMM ו-Viterbi", "hmm.html"]]],
+        ["8 · סמנטיקה וקטורית", "semantics.html", [["8.1 · ההשערה הדיסטריבוציונית ו-word2vec", "semantics.html"], ["8.2 · שכנים, אנלוגיות והטיות", "w2v-use.html"]]],
+        ["9 · ניתוח תחבירי", "parsing.html", [["9.1 · תחביר ו-CFG", "parsing.html"], ["9.2 · CKY ו-PCFG", "cky.html"], ["9.3 · הערכה, יישומים ותרגול", "parsing-more.html"]]],
+        ["10 · מודלי שפה מבוססי רשתות", "neural.html"],
+        ["📌 סיכום: סיווג, ייצוג ותחביר", "sum-models.html"]]],
+      ["חזרה ומבחנים", [["📚 סיכום כללי: נוסחאות ומילון", "summary.html"], ["מבחני אמצע קודמים, פתורים", "exams.html"], ["דף נוסחאות לבוחן", "formulas.html"]]]
     ],
   };
   /* each family's own side menu and menu buttons, hidden in favour of the shared menu */
