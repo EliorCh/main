@@ -590,6 +590,12 @@
   /* at the end of a chapter page: a pointer to that chapter's exercise */
   function exerciseLink(cur) {
     if (!cur || !cur[2] || document.querySelector(".mta-ex-link")) return;
+    /* a chapter split into parts: the exercise belongs to the whole chapter, so it is offered only after its last part */
+    var notLast = false;
+    (MENUS[cfg.course] || []).forEach(function (g) { g[1].forEach(function (it) {
+      if (Array.isArray(it[2]) && it[2].indexOf(cur) >= 0 && it[2][it[2].length - 1] !== cur) notLast = true;
+    }); });
+    if (notLast) return;
     var host = document.querySelector("main .wrap") || document.querySelector("main"); if (!host) return;
     var a = document.createElement("a");
     a.className = "mta-ex-link"; a.href = cur[2];
