@@ -187,6 +187,16 @@
   var COFFEE = "https://buymeacoffee.com/elior", PAYBOX = "https://links.payboxapp.com/juFsgRGlh8b",
       BIT = "https://www.bitpay.co.il/app/share-info?i=z4ZSd5kC&j=true";
   var IMG = (me && me.src ? me.src.replace(/site-theme\.js.*$/, "") : "../main/") + "img/";
+  /* set to false after the first donation: the chooser goes back to the regular text */
+  var NO_COFFEE_YET = true;
+  /* the chooser opens by itself once every POP_DAYS days per visitor, counted separately for each site
+     (first folder in the address); a click on a donation link stops it on all the sites for DONATE_DAYS */
+  var POP_SITE = "mta-coffee-next:" + (location.pathname.split("/")[1] || "home"), POP_ALL = "mta-coffee-clicked-until",
+      POP_DELAY = 8000, POP_DAYS = 7, DONATE_DAYS = 60;
+  function popSnooze(key, days) { try { localStorage.setItem(key, Date.now() + days * 864e5); return true; } catch (e) { return false; } }
+  function popDue() {
+    try { return Date.now() >= Math.max(+localStorage.getItem(POP_SITE) || 0, +localStorage.getItem(POP_ALL) || 0); } catch (e) { return false; }
+  }
   function coffee() {
     var ua = navigator.userAgent, phone = /iPhone|iPod/.test(ua) || (/Android/.test(ua) && /Mobile/.test(ua));
     if (document.querySelector(".mta-coffee")) return;
@@ -194,7 +204,10 @@
     a.className = "mta-coffee"; a.setAttribute("dir", "rtl");
     a.innerHTML =
       '<div class="mta-coffee-pop" hidden>' +
-        '<p>האתר עזר לך? אפשר לפרגן בקפה ☕<span class="mta-cf-any">כל סכום יתקבל בברכה ויעזור לי לממן את <bdi dir="ltr">Claude</bdi> שמתחזק את האתרים</span></p>' +
+        '<button type="button" class="mta-cf-x" aria-label="סגירה">×</button>' +
+        (NO_COFFEE_YET
+          ? '<p><span class="mta-cf-head">אני על אפס קפה, ו-<bdi dir="ltr">Claude</bdi> על מנוי בתשלום 🥲</span><span class="mta-cf-any"><span class="mta-cf-sub" hidden>ו-<bdi dir="ltr">Claude</bdi> על מנוי בתשלום. </span>אם האתר חסך לך זמן לפני המבחן, אפשר לעזור לי לממן אותו. כל סכום יתקבל בברכה.</span></p>'
+          : '<p>האתר עזר לך? אפשר לפרגן בקפה ☕<span class="mta-cf-any">כל סכום יתקבל בברכה ויעזור לי לממן את <bdi dir="ltr">Claude</bdi> שמתחזק את האתרים</span></p>') +
         '<a class="mta-cf mta-cf-app" href="' + BIT + '" target="_blank" rel="noopener"><img src="' + IMG + 'bit.png" alt=""><span><b dir="ltr">bit</b></span></a>' +
         '<div class="mta-cf-qr" hidden><img src="' + IMG + 'bit-qr.png" alt="QR לתשלום בביט"><span>ביט עובד רק מהטלפון:<br>סרקו את הקוד במצלמה</span><a class="mta-cf-open" href="' + BIT + '" target="_blank" rel="noopener">או לפתוח את הקישור כאן</a></div>' +
         '<a class="mta-cf mta-cf-app" href="' + PAYBOX + '" target="_blank" rel="noopener"><img src="' + IMG + 'paybox.png" alt=""><span><b dir="ltr">PayBox</b></span></a>' +
@@ -202,9 +215,37 @@
         '<a class="mta-cf" href="' + COFFEE + '" target="_blank" rel="noopener"><img src="' + IMG + 'bmc.png" alt=""><span><b dir="ltr">Buy Me a Coffee</b></span></a>' +
       '</div>' +
       '<button type="button" class="mta-coffee-btn" aria-expanded="false" aria-label="קנו לי קפה"><span class="mta-coffee-i">☕</span><span class="mta-coffee-t">קנו לי קפה</span></button>';
-    var btn = a.querySelector("button"), pop = a.querySelector(".mta-coffee-pop");
-    function show(on) { pop.hidden = !on; if (!on) [].forEach.call(a.querySelectorAll(".mta-cf-qr"), function (q) { q.hidden = true; }); btn.setAttribute("aria-expanded", on ? "true" : "false"); }
+    var btn = a.querySelector(".mta-coffee-btn"), pop = a.querySelector(".mta-coffee-pop");
+    /* "X visits in the last week, 0 coffees": the number (all the sites together) comes from GoatCounter's public counter, which must be turned on there
+       ("Allow adding visitor counts on your website"). If it can't be read, the regular headline stays */
+    var counted = false;
+    function visits() {
+      var head = a.querySelector(".mta-cf-head");
+      if (counted || !head || !window.fetch) return;
+      counted = true;
+      fetch("https://eliorch.goatcounter.com/counter/TOTAL.json?start=week")
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          var n = d ? +String(d.count).replace(/\D/g, "") : 0;
+          if (!n) return;
+          head.innerHTML = '<bdi dir="ltr">' + n.toLocaleString("en-US") + "</bdi> כניסות בשבוע האחרון, אבל 0 קפה 🥲";
+          a.querySelector(".mta-cf-sub").hidden = false;
+        }).catch(function () {});
+    }
+    function show(on) { if (on) visits(); pop.hidden = !on; if (!on) [].forEach.call(a.querySelectorAll(".mta-cf-qr"), function (q) { q.hidden = true; }); btn.setAttribute("aria-expanded", on ? "true" : "false"); }
     btn.addEventListener("click", function (e) { e.stopPropagation(); show(pop.hidden); });
+    a.querySelector(".mta-cf-x").addEventListener("click", function () { show(false); });
+    document.addEventListener("click", function (e) {
+      if (e.target.closest && e.target.closest(".mta-cf,.mta-cf-open,.mta-coffee-line a")) popSnooze(POP_ALL, DONATE_DAYS);
+    }, true);
+    function autoPop() {
+      if (!a.isConnected || !pop.hidden || !popDue()) return;
+      var f = document.activeElement;
+      /* wait while the tab is in the background or the visitor is typing */
+      if (document.hidden || (f && /^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName))) { setTimeout(autoPop, 3000); return; }
+      if (popSnooze(POP_SITE, POP_DAYS)) show(true);
+    }
+    if (!/\/(ops|issues)\.html$/.test(location.pathname)) setTimeout(autoPop, POP_DELAY);
     /* on a computer the Bit link can't open, so show a QR code to scan with the phone instead */
     /* only phones open the app link directly; computers and tablets (iPad, Android tablets) get the QR */
     [].forEach.call(a.querySelectorAll(".mta-cf-app"), function (l) {
