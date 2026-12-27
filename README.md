@@ -48,9 +48,10 @@ The theme can't fix these in CSS: they are about how the HTML is written. Each r
    text and boxes; it does not add another box each time.
 8. **Stay in scope.** Apply a style fix to the material being added now. Don't rewrite old chapters or other sites
    without asking first, and show one sample page before publishing a style change.
-9. **The course source is one line of plain text, not a box.** Which deck and slides a page comes from, and when
+9. **The course source is one short note line, not a box.** Which deck and slides a page comes from, and when
    it was taught (or that it wasn't), goes in a single short line right under the page intro, with no box, window
    or "📅 מהקורס" summary: `<p class="src">מצגת ResNet, שקפים 19–24 · נלמד ב-16.12 וב-23.12</p>`.
+   The theme shows it as a small note with a 📅; don't type an emoji in the text.
    This is the one place on a page where lecture dates appear. Anything longer than a line is either material
    (worked into the text, rule 7) or not needed.
 10. **Every study page is built like comsum: one concept at a time.** The model is `comsum/07-trans-udp.html`. In this order:
@@ -79,6 +80,13 @@ The theme can't fix these in CSS: they are about how the HTML is written. Each r
    their chapter in the side menu (8.1, 8.2, …), the "חלק X מתוך Y" label is updated on all of them, and each part gets its own
    intro and summary. Group chapters by topic, not by lecture date. Exercise and exam pages are exempt.
 
-Rules 10–11 apply to new pages and to pages being reworked; for existing pages, rule 8 comes first.
+12. **Every sentence makes sense to someone who opened this page first.** Before publishing, read only the titles, the first
+   sentence under each heading, and the summary, and fix whatever needs something the reader hasn't seen:
+   - explain a term the first time it appears on the page (window, map, channel, stride), even if an earlier page did;
+   - a title says of what: "מה גודל המפה שיוצאת מהשכבה?", not "גודל הפלט"; "למה המפה קטנה יותר מהתמונה?", not "למה מתכווץ?";
+   - every letter in a formula is explained next to it, in the summary too;
+   - summary lines are full sentences, not note fragments ("גודל הפלט: ⌊…⌋+1, מעוגל למטה").
+
+Rules 10–12 apply to new pages and to pages being reworked; for existing pages, rule 8 comes first.
 
 Check every change by looking at the rendered page, not the source: bidi bugs are invisible in the HTML.

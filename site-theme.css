@@ -459,7 +459,8 @@ html[data-fam="db"] :is(code.xp:not(.mta-sql),.xpr,.icx,.opsym){font-family:"MTA
 .mta-foot p,.mta-foot li,.mta-foot div{text-align:center}
 
 /* 10g. Course source line (README rule 9): which deck/slides and when it was taught, one plain muted line under the intro */
-p.src{font-size:.86em;color:var(--muted,#5c544c);margin:-6px 0 18px;line-height:1.6}
+html p.src{display:table;font-size:.88rem!important;color:#57534e;background:rgba(120,113,108,.09);border-radius:8px;padding:4px 12px;margin:0 0 18px;line-height:1.6}
+p.src::before{content:"📅";margin-inline-end:7px}
 
 /* 10h. The shared box kit (README rule 10), modelled on comsum. Only pages that use the .kbox classes are affected.
    <div class="kbox theory|formula|example|warn|exercise|summary"><div class="kbox-h"><span>title</span></div><div class="kbox-b">…</div></div>
@@ -479,6 +480,16 @@ p.src{font-size:.86em;color:var(--muted,#5c544c);margin:-6px 0 18px;line-height:
 .kbox-b>:first-child{margin-top:0}.kbox-b>:last-child{margin-bottom:0}
 .kbox-b li{margin:.35em 0}
 .kbox strong,.klead strong{margin-inline-end:0}
+/* hidden solution: <details class="sol"><summary>פתרון מלא</summary><div class="ans">…</div></details> inside a .kbox.exercise */
+.kbox details.sol{margin:16px 0 0;padding:0;border:0;background:none}
+.kbox details.sol>summary{display:inline-flex;align-items:center;gap:8px;list-style:none;cursor:pointer;user-select:none;background:#6d28d9;color:#fff;border-radius:9px;padding:8px 18px;font-weight:700;font-size:.97rem;line-height:1.5}
+.kbox details.sol>summary::-webkit-details-marker{display:none}
+.kbox details.sol>summary::before{content:"▾";font-size:.9em;transition:transform .15s}
+.kbox details.sol[open]>summary::before{transform:rotate(180deg)}
+.kbox details.sol>summary:hover{background:#5b21b6}
+.kbox details.sol>summary:focus-visible{outline:3px solid #c4b5fd;outline-offset:2px}
+.kbox details.sol>.ans{margin-top:14px;padding:14px 18px;border:1.5px solid #ddd6fe;border-radius:12px;background:#fbfaff}
+.kbox details.sol>.ans>:first-child{margin-top:0}.kbox details.sol>.ans>:last-child{margin-bottom:0}
 .klead{font-size:1.1rem;line-height:1.75;border-inline-start:3px solid var(--mta-acc,#1d4ed8);padding-inline-start:16px;margin:20px 0 8px}
 .kflow{direction:ltr;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;border:1px solid #e7e5e0;border-radius:14px;padding:18px 12px;margin:16px 0 6px;background:#fffefa}
 .kflow b{border:1.5px solid #94a3b8;border-radius:8px;padding:6px 12px;font-size:.92rem;color:#334155;background:#fffefa}
