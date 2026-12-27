@@ -503,5 +503,6 @@ html .chaprow p.src{margin:0;font-size:.82rem!important}
 .kflow i{font-style:normal;color:#94a3b8;align-self:flex-start;margin-top:7px}
 .kbox .kflow{margin-top:12px}
 .kcap{text-align:center!important;font-size:.9rem;opacity:.85;margin:0 0 14px}
+.ktbl td,.ktbl th{overflow-wrap:normal!important;word-break:normal!important}.ktbl .katex{white-space:nowrap}
 @media(max-width:640px){.kbox-b{padding:12px 14px}.kbox-h{padding:10px 14px}
  .ktbl td,.ktbl th{padding:8px!important;font-size:.92rem;overflow-wrap:normal!important;word-break:normal!important}.ktbl td .ltr{white-space:normal!important}}
