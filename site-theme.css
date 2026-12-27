@@ -460,3 +460,29 @@ html[data-fam="db"] :is(code.xp:not(.mta-sql),.xpr,.icx,.opsym){font-family:"MTA
 
 /* 10g. Course source line (README rule 9): which deck/slides and when it was taught, one plain muted line under the intro */
 p.src{font-size:.86em;color:var(--muted,#5c544c);margin:-6px 0 18px;line-height:1.6}
+
+/* 10h. The shared box kit (README rule 10), modelled on comsum. Only pages that use the .kbox classes are affected.
+   <div class="kbox theory|formula|example|warn|exercise|summary"><div class="kbox-h"><span>title</span></div><div class="kbox-b">…</div></div>
+   Also: p.klead (lead paragraph), .kflow (simple left-to-right flow diagram) with p.kcap under it.
+   Dark mode needs nothing here: site-theme.js recolors from what is on screen. */
+.kbox{--e:#bfdbfe;--b:#eff6ff;--t:#1d4ed8;border:1px solid var(--e);border-radius:14px;margin:18px 0;overflow:hidden;background:#fffefa;box-shadow:0 1px 2px rgba(28,25,23,.04),0 1px 3px rgba(28,25,23,.06)}
+.kbox.formula{--e:#fcd34d;--b:#fffbeb;--t:#b45309}
+.kbox.example{--e:#a7f3d0;--b:#ecfdf5;--t:#047857}
+.kbox.warn{--e:#fecdd3;--b:#fff1f2;--t:#be123c}
+.kbox.exercise{--e:#ddd6fe;--b:#f5f3ff;--t:#6d28d9}
+.kbox.summary{--e:#cbd5e1;--b:#f1f5f9;--t:#334155}
+.kbox-h{display:flex;align-items:center;gap:10px;padding:11px 18px;background:var(--b);color:var(--t);border-bottom:1px solid var(--e);font-weight:700;font-size:15.5px;line-height:1.5}
+.kbox-h::before{content:"📘"}
+.kbox.formula>.kbox-h::before{content:"📐"}.kbox.example>.kbox-h::before{content:"💡"}.kbox.warn>.kbox-h::before{content:"⚠️"}
+.kbox.exercise>.kbox-h::before{content:"✍️"}.kbox.summary>.kbox-h::before{content:"📌"}
+.kbox-b{padding:14px 20px}
+.kbox-b>:first-child{margin-top:0}.kbox-b>:last-child{margin-bottom:0}
+.kbox-b li{margin:.35em 0}
+.klead{font-size:1.1rem;line-height:1.75;border-inline-start:3px solid var(--mta-acc,#1d4ed8);padding-inline-start:16px;margin:20px 0 8px}
+.kflow{direction:ltr;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;border:1px solid #e7e5e0;border-radius:14px;padding:18px 12px;margin:16px 0 6px;background:#fffefa}
+.kflow b{border:1.5px solid #94a3b8;border-radius:8px;padding:6px 12px;font-size:.92rem;color:#334155;background:#fffefa}
+.kflow b.c1{border-color:#3b82f6;color:#1d4ed8}.kflow b.c2{border-color:#e11d48;color:#be123c}.kflow b.c3{border-color:#059669;color:#047857}.kflow b.c4{border-color:#7c3aed;color:#6d28d9}
+.kflow i{font-style:normal;color:#94a3b8}
+.kcap{text-align:center!important;font-size:.9rem;opacity:.85;margin:0 0 14px}
+@media(max-width:640px){.kbox-b{padding:12px 14px}.kbox-h{padding:10px 14px}
+ .ktbl td,.ktbl th{padding:8px!important;font-size:.92rem;overflow-wrap:normal!important;word-break:normal!important}.ktbl td .ltr{white-space:normal!important}}

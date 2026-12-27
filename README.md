@@ -65,7 +65,9 @@ The theme can't fix these in CSS: they are about how the HTML is written. Each r
    6. a "סיכום החלק" box, one line per concept, as the last thing before the pager.
 
    A box answers one question, and its title says which. Kinds and colors as in comsum: explanation (blue), formula (yellow),
-   example (green), common mistake (red), exercise (purple), summary (gray). Don't stack boxes where a sentence or a list
+   example (green), common mistake (red), exercise (purple), summary (gray). The shared styles are in
+   `site-theme.css` section 10h (`.kbox`, `.klead`, `.kflow`); use them on every new or reworked page, not a site's own `.box`.
+   Live example: `dlsum/cnn-pool.html`. Don't stack boxes where a sentence or a list
    is enough. Types of the same thing go in one list, or in a table when they are compared, never in side-by-side cards;
    a property (parameters, backprop) is not listed as if it were another type. Bold is for terms and labels, not whole paragraphs.
 
