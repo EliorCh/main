@@ -49,13 +49,14 @@ The theme can't fix these in CSS: they are about how the HTML is written. Each r
 8. **Stay in scope.** Apply a style fix to the material being added now. Don't rewrite old chapters or other sites
    without asking first, and show one sample page before publishing a style change.
 9. **The course source is one short note line, not a box.** Which deck and slides a page comes from, and when
-   it was taught (or that it wasn't), goes in a single short line right under the page intro, with no box, window
-   or "📅 מהקורס" summary: `<p class="src">מצגת ResNet, שקפים 19–24 · נלמד ב-16.12 וב-23.12</p>`.
+   it was taught (or that it wasn't), goes in a single short note in the page
+   header, on the same row as the chapter label ("פרק 9 · חלק 1 מתוך 3") and never between the intro and the text:
+   `<div class="chaprow"><div class="chapnum">…</div><p class="src">מצגת ResNet, שקפים 19–24 · נלמד ב-16.12 וב-23.12</p></div>`.
    The theme shows it as a small note with a 📅; don't type an emoji in the text.
    This is the one place on a page where lecture dates appear. Anything longer than a line is either material
    (worked into the text, rule 7) or not needed.
 10. **Every study page is built like comsum: one concept at a time.** The model is `comsum/07-trans-udp.html`. In this order:
-   1. title, a one-sentence intro, and the source line (rule 9);
+   1. title with the source note above it (rule 9), then a one-sentence intro;
    2. a 2–3 sentence lead with the main terms in bold. A diagram of the whole picture may come after it, never before it, and only
       if the lead already explains everything in it. A diagram that needs a term taught later goes next to that term.
       Every part of a diagram has a short Hebrew label;
