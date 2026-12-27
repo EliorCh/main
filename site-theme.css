@@ -509,3 +509,6 @@ html .chaprow p.src{margin:0;font-size:.82rem!important}
 
 /* absolute KaTeX MathML inside a scrolling table must not widen the page */
 .tbl{position:relative}
+/* 10i. phone: long inline code may break instead of widening the page */
+@media(max-width:640px){html[data-fam] main :not(pre)>code,html[data-fam] main bdi{white-space:normal!important;overflow-wrap:anywhere}}
+html main :not(pre)>code{direction:ltr;unicode-bidi:isolate}
