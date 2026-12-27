@@ -506,3 +506,6 @@ html .chaprow p.src{margin:0;font-size:.82rem!important}
 .ktbl td,.ktbl th{overflow-wrap:normal!important;word-break:normal!important}.ktbl .katex{white-space:nowrap}
 @media(max-width:640px){.kbox-b{padding:12px 14px}.kbox-h{padding:10px 14px}
  .ktbl td,.ktbl th{padding:8px!important;font-size:.92rem;overflow-wrap:normal!important;word-break:normal!important}.ktbl td .ltr{white-space:normal!important}}
+
+/* absolute KaTeX MathML inside a scrolling table must not widen the page */
+.tbl{position:relative}
