@@ -48,5 +48,10 @@ The theme can't fix these in CSS: they are about how the HTML is written. Each r
    text and boxes; it does not add another box each time.
 8. **Stay in scope.** Apply a style fix to the material being added now. Don't rewrite old chapters or other sites
    without asking first, and show one sample page before publishing a style change.
+9. **The course source is one line of plain text, not a box.** Which deck and slides a page comes from, and when
+   it was taught (or that it wasn't), goes in a single short line right under the page intro, with no box, window
+   or "📅 מהקורס" summary: `<p class="src">מצגת ResNet, שקפים 19–24 · נלמד ב-16.12 וב-23.12</p>`.
+   This is the one place on a page where lecture dates appear. Anything longer than a line is either material
+   (worked into the text, rule 7) or not needed.
 
 Check every change by looking at the rendered page, not the source: bidi bugs are invisible in the HTML.

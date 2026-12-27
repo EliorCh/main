@@ -457,3 +457,6 @@ html[data-fam="db"] :is(code.xp:not(.mta-sql),.xpr,.icx,.opsym){font-family:"MTA
 
 /* site stylesheets with a global p/li text-align must not push the footer to the side */
 .mta-foot p,.mta-foot li,.mta-foot div{text-align:center}
+
+/* 10g. Course source line (README rule 9): which deck/slides and when it was taught, one plain muted line under the intro */
+p.src{font-size:.86em;color:var(--muted,#5c544c);margin:-6px 0 18px;line-height:1.6}
