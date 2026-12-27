@@ -40,8 +40,10 @@ The theme can't fix these in CSS: they are about how the HTML is written. Each r
    numbers or dates in definitions, proofs, examples, box titles or practice solutions: state the point itself.
    A lecture note goes in a small collapsed window right next to the topic it belongs to, and only if it helps
    understanding or matters for the exam:
-   `<details class="ctx"><summary>🎓 מההרצאה: נושא ההערה</summary><p>…</p></details>`.
-   No list of quotes at the end of a page.
+   `<details class="ctx"><summary>🎓 מההרצאה (21/12): נושא ההערה</summary><p>…</p></details>`.
+   The window always shows the lecture date.
+   No list of quotes at the end of a page. A new update is merged into the existing
+   text and boxes; it does not add another box each time.
 8. **Stay in scope.** Apply a style fix to the material being added now. Don't rewrite old chapters or other sites
    without asking first, and show one sample page before publishing a style change.
 
