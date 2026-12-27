@@ -38,10 +38,12 @@ The theme can't fix these in CSS: they are about how the HTML is written. Each r
    and the diagram's title doesn't reuse a symbol that also appears as an element inside it.
 7. **The page body is the material, not a report of the lecture.** No "the lecturer said", "a student asked", lecture
    numbers or dates in definitions, proofs, examples, box titles or practice solutions: state the point itself.
-   A lecture note goes in a small collapsed window right next to the topic it belongs to, and only if it helps
-   understanding or matters for the exam:
-   `<details class="ctx"><summary>🎓 מההרצאה (21/12): נושא ההערה</summary><p>…</p></details>`.
-   The window always shows the lecture date.
+   A lecture note is kept only if it helps understanding or matters for the exam, and a short one (a sentence or
+   two) is worked into an existing sentence, box or table row as plain material, with no window and no date:
+   "במבחן מצפים להסבר במילים, לא רק לנוסחאות". If the page already says it, drop the note.
+   Only a long explanation that would interrupt the page goes in a collapsed window next to its topic, with the
+   lecture date: `<details class="ctx"><summary>🎓 מההרצאה (21/12): נושא ההערה</summary><p>…</p></details>`.
+   Most pages need none.
    No list of quotes at the end of a page. A new update is merged into the existing
    text and boxes; it does not add another box each time.
 8. **Stay in scope.** Apply a style fix to the material being added now. Don't rewrite old chapters or other sites
