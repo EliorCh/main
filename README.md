@@ -36,5 +36,13 @@ The theme can't fix these in CSS: they are about how the HTML is written. Each r
 5. **Arrows in Hebrew prose are `←`.** `→` only inside an LTR span, and never `⇒`/`⇐` in prose.
 6. **Diagrams must agree with their caption:** every element sits in the region the text says it belongs to,
    and the diagram's title doesn't reuse a symbol that also appears as an element inside it.
+7. **The page body is the material, not a report of the lecture.** No "the lecturer said", "a student asked", lecture
+   numbers or dates in definitions, proofs, examples, box titles or practice solutions: state the point itself.
+   A lecture note goes in a small collapsed window right next to the topic it belongs to, and only if it helps
+   understanding or matters for the exam:
+   `<details class="ctx"><summary>🎓 מההרצאה: נושא ההערה</summary><p>…</p></details>`.
+   No list of quotes at the end of a page.
+8. **Stay in scope.** Apply a style fix to the material being added now. Don't rewrite old chapters or other sites
+   without asking first, and show one sample page before publishing a style change.
 
 Check every change by looking at the rendered page, not the source: bidi bugs are invisible in the HTML.
