@@ -55,8 +55,9 @@ The theme can't fix these in CSS: they are about how the HTML is written. Each r
    (worked into the text, rule 7) or not needed.
 10. **Every study page is built like comsum: one concept at a time.** The model is `comsum/07-trans-udp.html`. In this order:
    1. title, a one-sentence intro, and the source line (rule 9);
-   2. the whole picture first: a simple diagram when there is a flow or structure to show, then a 2–3 sentence lead with
-      the main terms in bold;
+   2. a 2–3 sentence lead with the main terms in bold. A diagram of the whole picture may come after it, never before it, and only
+      if the lead already explains everything in it. A diagram that needs a term taught later goes next to that term.
+      Every part of a diagram has a short Hebrew label;
    3. a heading per concept, named after the concept or the question it answers ("Pooling", "למה צריך אי-ליניאריות?"),
       not a vague one ("שכבות נוספות", "נקודות חשובות");
    4. under it, the definition where the concept is taught: the term in bold, then one plain sentence. Then a short list,
