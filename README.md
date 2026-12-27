@@ -53,20 +53,28 @@ The theme can't fix these in CSS: they are about how the HTML is written. Each r
    or "📅 מהקורס" summary: `<p class="src">מצגת ResNet, שקפים 19–24 · נלמד ב-16.12 וב-23.12</p>`.
    This is the one place on a page where lecture dates appear. Anything longer than a line is either material
    (worked into the text, rule 7) or not needed.
-10. **Every study page on a summary site has the same path.** In this order:
-   1. title, then a one- or two-sentence intro (`p.hook` / `p.lede`): what the topic is and what the page covers;
-   2. the source line (rule 9);
-   3. a "הגדרות" box (`.box.def` + `dl.defs`): the page's 3–6 main terms, one plain sentence each. A formula in it is
-      KaTeX on the gray band, like any other formula, never text in the code font;
-   4. the material, with worked examples and exercises;
-   5. a "סיכום החלק" box (`.box.summary`) with 3–6 points, as the last thing before the pager.
+10. **Every study page is built like comsum: one concept at a time.** The model is `comsum/07-trans-udp.html`. In this order:
+   1. title, a one-sentence intro, and the source line (rule 9);
+   2. the whole picture first: a simple diagram when there is a flow or structure to show, then a 2–3 sentence lead with
+      the main terms in bold;
+   3. a heading per concept, named after the concept or the question it answers ("Pooling", "למה צריך אי-ליניאריות?"),
+      not a vague one ("שכבות נוספות", "נקודות חשובות");
+   4. under it, the definition where the concept is taught: the term in bold, then one plain sentence. Then a short list,
+      formula, table or example. **No box of definitions at the top of the page**;
+   5. exercises with a hidden full solution, when the page has them;
+   6. a "סיכום החלק" box, one line per concept, as the last thing before the pager.
+
+   A box answers one question, and its title says which. Kinds and colors as in comsum: explanation (blue), formula (yellow),
+   example (green), common mistake (red), exercise (purple), summary (gray). Don't stack boxes where a sentence or a list
+   is enough. Types of the same thing go in one list, or in a table when they are compared, never in side-by-side cards;
+   a property (parameters, backprop) is not listed as if it were another type. Bold is for terms and labels, not whole paragraphs.
 
    Each unit also ends with a summary page (`sum-*.html`), and each site has one general summary page (formulas and glossary).
    Exercise pages, past exams, code appendices and home pages are exempt.
 11. **Page length: aim for 1,000–1,500 words.** Above 2,000 words, not counting code, split the page. Split where one concept
    ends and the next begins, never at a word count, and keep a proof or worked example on one page. The parts are nested under
    their chapter in the side menu (8.1, 8.2, …), the "חלק X מתוך Y" label is updated on all of them, and each part gets its own
-   intro, definitions and summary. Group chapters by topic, not by lecture date. Exercise and exam pages are exempt.
+   intro and summary. Group chapters by topic, not by lecture date. Exercise and exam pages are exempt.
 
 Rules 10–11 apply to new pages and to pages being reworked; for existing pages, rule 8 comes first.
 
