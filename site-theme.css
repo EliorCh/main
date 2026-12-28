@@ -624,3 +624,5 @@ html .gtip b{color:#fbf9f3;margin-inline-end:.3em}
 html .gtip[hidden]{display:none!important}
 html[data-mta-theme="dark"] .gtip{background:#f5f1e8;color:#1c1917}
 html[data-mta-theme="dark"] .gtip b{color:#1c1917}
+/* run traces: columns stay aligned, a narrow screen scrolls instead of breaking the lines */
+.f.fl{white-space:pre!important;overflow-x:auto;overflow-wrap:normal;word-break:normal}
