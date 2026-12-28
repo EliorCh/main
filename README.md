@@ -11,6 +11,10 @@ Each site declares only which course it is, e.g.
 `<script src="../main/site-theme.js" data-course="os" data-fam="os" data-footer="main"></script>`.
 To change a course color, edit its line in section 1 of `site-theme.css`.
 
+**One place for the page design.** Title, intro, lead, text and heading sizes, column width, and box colors and spacing are variables in
+section 1b of `site-theme.css` (`--pg-…`, `--bx-…`). Section 11 applies them to all ten summary sites, comsum included. To change how
+pages look, change the value in 1b; never set these in a site's own CSS or in a page. Exception: dbsum keeps its own wide split screen.
+
 ## Writing rules: Hebrew + English on every site
 
 The theme can't fix these in CSS: they are about how the HTML is written. Each rule comes from a bug that shipped.
@@ -69,7 +73,7 @@ The theme can't fix these in CSS: they are about how the HTML is written. Each r
 
    A box answers one question, and its title says which. Kinds and colors as in comsum: explanation (blue), formula (yellow),
    example (green), common mistake (red), exercise (purple), summary (gray). The shared styles are in
-   `site-theme.css` section 10h (`.kbox`, `.klead`, `.kflow`); use them on every new or reworked page, not a site's own `.box`.
+   `site-theme.css` sections 1b, 10h and 11 (`.kbox`, `.klead`, `.kflow`); use them on every new or reworked page, not a site's own `.box`.
    Live example: `dlsum/cnn-pool.html`. Don't stack boxes where a sentence or a list
    is enough. Types of the same thing go in one list, or in a table when they are compared, never in side-by-side cards;
    a property (parameters, backprop) is not listed as if it were another type. Bold is for terms and labels, not whole paragraphs.

@@ -22,6 +22,31 @@ html[data-course="crypto"],.mta-c-crypto{--mta-acc:#475569;--mta-acc-soft:#f1f5f
 html[data-course="nlp"],.mta-c-nlp{--mta-acc:#0e7490;--mta-acc-soft:#ecfeff;--mta-acc-ink:#155e75;--mta-side1:#083344;--mta-side2:#164e63}
 html[data-course="home"],.mta-c-home{--mta-acc:#44403c;--mta-acc-soft:#f5f5f4;--mta-acc-ink:#292524;--mta-side1:#1c1917;--mta-side2:#292524}
 
+/* ---------- 1b. PAGE DESIGN: the one place that sets how a chapter page looks on all the summary sites ----------
+   Model: the communications site. Change a value here and all ten sites change with it (section 11 applies them). Colors per course: section 1. */
+:root{
+  --pg-serif:"Frank Ruhl Libre",Georgia,serif;  --pg-sans:"Assistant",-apple-system,sans-serif;
+  --pg-ink:#1c1917;      /* titles, bold */
+  --pg-soft:#44403c;     /* running text */
+  --pg-col:772px;        /* width of the text column (databases keeps its own wide split screen) */
+  --pg-title:46px;       /* page title */
+  --pg-hook:19px;        /* one-sentence intro under the title */
+  --pg-lead:19px;        /* lead paragraph with the colored line */
+  --pg-text:17px;        /* running text, also inside boxes */
+  --pg-line:1.75;
+  --pg-h2:30px;          /* section heading */
+  --pg-h3:21px;          /* sub-heading */
+  --pg-label:12px;       /* chapter label */
+  --pg-box-gap:22px;  --pg-box-radius:14px;  --pg-box-title:15px;  --pg-box-head:13px 22px;  --pg-box-body:20px 26px;
+  /* box colors: edge, title bar, title text */
+  --bx-theory-e:#bfdbfe; --bx-theory-b:#eff6ff; --bx-theory-t:#1d4ed8;
+  --bx-formula-e:#fcd34d; --bx-formula-b:#fef9e7; --bx-formula-t:#b45309;
+  --bx-example-e:#a7f3d0; --bx-example-b:#ecfdf5; --bx-example-t:#047857;
+  --bx-warn-e:#fecdd3; --bx-warn-b:#fff1f2; --bx-warn-t:#be123c;
+  --bx-exercise-e:#ddd6fe; --bx-exercise-b:#f5f3ff; --bx-exercise-t:#6d28d9;
+  --bx-summary-e:#cbd5e1; --bx-summary-b:#f1f5f9; --bx-summary-t:#334155;
+}
+
 /* ---------- 2. Reading themes (chosen by the student, saved across all sites) ---------- */
 /* dark = recolored by site-theme.js from what is on screen (Material dark-theme guidance: #121212-like page, off-white text, desaturated accents).
    Until that first pass finishes the page stays hidden for a moment, so there is no white flash. */
@@ -297,31 +322,15 @@ header.top .brand .mta-brand-icon{margin-inline-end:6px}
 html.mta-has-menu .search-fab{inset-inline-start:calc(var(--mta-side-w,300px) + 22px)!important}
 @media (max-width:900px){html.mta-has-menu .search-fab{inset-inline-start:22px!important}}
 
-/* ---------- 8. One content style for all summary sites (the look of the communications site; only the course color changes) ---------- */
-html:is([data-fam="rail"],[data-fam="os"],[data-fam="db"],[data-fam="cr"]) body{font-family:"Assistant",-apple-system,sans-serif;font-size:17px;line-height:1.75;color:#1c1917}
-html:is([data-fam="rail"],[data-fam="os"],[data-fam="db"],[data-fam="cr"]) main :is(p,li){color:#44403c}
-html:is([data-fam="rail"],[data-fam="os"],[data-fam="db"],[data-fam="cr"]) main :is(p,li) strong{color:#1c1917}
+/* ---------- 8. Per-site fixes for the shared content style (sizes and colors are in 1b, applied in 11) ---------- */
 html[data-fam="os"]{--f-display:"Frank Ruhl Libre",Georgia,serif;--f-body:"Assistant",-apple-system,sans-serif}
-/* chapter label pill */
-html[data-fam="os"] .ch-num,html[data-fam="rail"] .eyebrow,html[data-fam="db"] header.chap .chapnum{display:inline-block;font-family:"Assistant",sans-serif;font-size:12px;font-weight:700;letter-spacing:.12em;
-  color:var(--mta-acc);background:var(--mta-acc-soft);padding:6px 12px;border-radius:99px;margin-bottom:14px;text-transform:none}
-/* chapter title */
-html[data-fam="os"] .ch-head h1,html[data-fam="rail"] section.chapter>h1,html[data-fam="db"] header.chap .chaptitle,html[data-fam="cr"] main h2.chapter{
-  font-family:"Frank Ruhl Libre",Georgia,serif;font-weight:700;font-size:clamp(34px,4.4vw,48px);line-height:1.15;letter-spacing:-.02em;color:#1c1917;margin:0 0 14px}
-html[data-fam="cr"] main h2.chapter{border-top:0;padding-top:0;margin-top:56px}
+html[data-fam="cr"] main h2.chapter{border-top:0;padding-top:0}
 html[data-fam="cr"] main h2.chapter .num{background:var(--mta-acc-soft);color:var(--mta-acc);font-family:"Assistant",sans-serif;font-size:20px;font-weight:800;border-radius:12px;padding:2px 14px;margin-inline-end:14px;vertical-align:middle}
 html[data-fam="db"] header.chap{display:block;border-bottom:1px solid #e7e5e0;padding-bottom:18px;text-align:right}
 html[data-fam="db"] header.chap .chapnav{display:none}
 html[data-fam="db"] header.chap .chapmid{text-align:right;justify-items:start}
 html[data-fam="db"] header.chap .seg2{margin-inline:0}
-/* lead paragraph under the title */
-html:is([data-fam="os"],[data-fam="rail"],[data-fam="cr"]) main .hook,html[data-fam="db"] main .lede{font-size:19px;line-height:1.6;color:#44403c}
-/* section headings */
-html:is([data-fam="os"],[data-fam="rail"],[data-fam="db"]) main h2:not(a h2):not(.card h2),html[data-fam="cr"] main h3:not(a h3){font-family:"Frank Ruhl Libre",Georgia,serif;font-weight:700;font-size:30px;
-  letter-spacing:-.015em;line-height:1.25;color:#1c1917;margin:52px 0 18px;position:relative;padding-inline-start:20px;border:0}
-html:is([data-fam="os"],[data-fam="rail"],[data-fam="db"]) main h2:not(a h2):not(.card h2)::before,html[data-fam="cr"] main h3:not(a h3)::before{content:"";position:absolute;inset-inline-start:0;top:.3em;bottom:.3em;width:4px;border-radius:2px;background:var(--mta-acc)}
 html[data-fam="cr"] main h3 .sec{font-family:"Assistant",sans-serif;font-size:16px;font-weight:800;color:var(--mta-acc)}
-html:is([data-fam="os"],[data-fam="rail"],[data-fam="db"]) main h3,html[data-fam="cr"] main h4{font-family:"Assistant",sans-serif;font-weight:700;font-size:21px;color:#1c1917;margin:30px 0 10px}
 /* boxes: rounded card with a colored header bar */
 html[data-fam="os"] .box{border:1px solid var(--ce,#e7e5e0);border-inline-start:1px solid var(--ce,#e7e5e0);border-radius:14px;padding:0;overflow:hidden;background:#fffefa;box-shadow:0 1px 2px rgba(28,25,23,.04),0 1px 3px rgba(28,25,23,.06)}
 html[data-fam="os"] .box-title{margin:0;padding:12px 18px;font-size:15px;background:var(--cb);color:var(--c);border-bottom:1px solid var(--ce,#e7e5e0)}
@@ -437,15 +446,8 @@ html[data-mta-theme="dark"][data-fam] :is(.katex-display,.fx.math){background:rg
 .mta-pager .nm{font-size:15px;font-weight:700;color:var(--mta-acc);line-height:1.35}
 @media (max-width:560px){.mta-pager{flex-direction:column}.mta-pager a{flex-basis:auto}.mta-pager a.next{margin-inline-start:0}}
 @media print{.mta-pager{display:none}}
-/* 10e. The text column: about 780px of text per line, and the column sits in the middle of the free space
+/* 10e. (moved to section 11) The text column: one width (--pg-col), and the column sits in the middle of the free space
    (text stays right-aligned inside it), whether the side menu is open or folded away */
-html.mta-has-menu[data-fam="ind"] .app>main{max-width:900px!important;margin-inline:auto!important;width:100%;box-sizing:border-box}
-html.mta-has-menu[data-fam="rail"] .col{max-width:840px!important;margin-inline:auto!important}
-html.mta-has-menu[data-fam="os"] .wrap>main{max-width:880px;margin-inline:auto}
-html.mta-has-menu[data-fam="os"] main p{max-width:none}
-html.mta-has-menu[data-fam="cr"] main{max-width:880px!important;margin-inline:auto!important}
-html.mta-has-menu[data-fam="db"]:not(.proto) main .wrap{max-width:900px!important;margin-inline:auto!important;box-sizing:border-box}
-html.mta-has-menu[data-fam="db"]:not(.proto) main>header.chap{max-width:900px;margin-inline:auto;box-sizing:border-box}
 /* a formula box that already has its own band: no second band inside it */
 html[data-fam] .fx .katex-display{background:none;padding:0;margin:0!important}
 /* 10f. Databases: relational algebra and other math written as text uses the same math font as KaTeX on the other sites
@@ -470,18 +472,6 @@ html .chaprow p.src{margin:0;font-size:.82rem!important}
    <div class="kbox theory|formula|example|warn|exercise|summary"><div class="kbox-h"><span>title</span></div><div class="kbox-b">…</div></div>
    Also: p.klead (lead paragraph), .kflow (simple left-to-right flow diagram) with p.kcap under it.
    Dark mode needs nothing here: site-theme.js recolors from what is on screen. */
-.kbox{--e:#bfdbfe;--b:#eff6ff;--t:#1d4ed8;border:1px solid var(--e);border-radius:14px;margin:18px 0;overflow:hidden;background:#fffefa;box-shadow:0 1px 2px rgba(28,25,23,.04),0 1px 3px rgba(28,25,23,.06)}
-.kbox.formula{--e:#fcd34d;--b:#fffbeb;--t:#b45309}
-.kbox.example{--e:#a7f3d0;--b:#ecfdf5;--t:#047857}
-.kbox.warn{--e:#fecdd3;--b:#fff1f2;--t:#be123c}
-.kbox.exercise{--e:#ddd6fe;--b:#f5f3ff;--t:#6d28d9}
-.kbox.summary{--e:#cbd5e1;--b:#f1f5f9;--t:#334155}
-.kbox-h{display:flex;align-items:center;gap:10px;padding:11px 18px;background:var(--b);color:var(--t);border-bottom:1px solid var(--e);font-weight:700;font-size:15.5px;line-height:1.5}
-.kbox-h::before{content:"📘"}
-.kbox.formula>.kbox-h::before{content:"📐"}.kbox.example>.kbox-h::before{content:"💡"}.kbox.warn>.kbox-h::before{content:"⚠️"}
-.kbox.exercise>.kbox-h::before{content:"✍️"}.kbox.summary>.kbox-h::before{content:"📌"}
-.kbox-b{padding:14px 20px}
-.kbox-b>:first-child{margin-top:0}.kbox-b>:last-child{margin-bottom:0}
 .kbox-b li{margin:.35em 0}
 .kbox strong,.klead strong{margin-inline-end:0}
 /* hidden solution: <details class="sol"><summary>פתרון מלא</summary><div class="ans">…</div></details> inside a .kbox.exercise */
@@ -494,7 +484,6 @@ html .chaprow p.src{margin:0;font-size:.82rem!important}
 .kbox details.sol>summary:focus-visible{outline:3px solid #c4b5fd;outline-offset:2px}
 .kbox details.sol>.ans{margin-top:14px;padding:14px 18px;border:1.5px solid #ddd6fe;border-radius:12px;background:#fbfaff}
 .kbox details.sol>.ans>:first-child{margin-top:0}.kbox details.sol>.ans>:last-child{margin-bottom:0}
-.klead{font-size:1.1rem;line-height:1.75;border-inline-start:3px solid var(--mta-acc,#1d4ed8);padding-inline-start:16px;margin:20px 0 8px}
 .kflow{direction:ltr;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;border:1px solid #e7e5e0;border-radius:14px;padding:18px 12px;margin:16px 0 6px;background:#fffefa}
 .kflow b{border:1.5px solid #94a3b8;border-radius:8px;padding:6px 12px;font-size:.92rem;color:#334155;background:#fffefa}
 .kflow b.c1{border-color:#3b82f6;color:#1d4ed8}.kflow b.c2{border-color:#e11d48;color:#be123c}.kflow b.c3{border-color:#059669;color:#047857}.kflow b.c4{border-color:#7c3aed;color:#6d28d9}
@@ -504,7 +493,7 @@ html .chaprow p.src{margin:0;font-size:.82rem!important}
 .kbox .kflow{margin-top:12px}
 .kcap{text-align:center!important;font-size:.9rem;opacity:.85;margin:0 0 14px}
 .ktbl td,.ktbl th{overflow-wrap:normal!important;word-break:normal!important}.ktbl .katex{white-space:nowrap}
-@media(max-width:640px){.kbox-b{padding:12px 14px}.kbox-h{padding:10px 14px}
+@media(max-width:640px){
  .ktbl td,.ktbl th{padding:8px!important;font-size:.92rem;overflow-wrap:normal!important;word-break:normal!important}.ktbl td .ltr{white-space:normal!important}}
 
 /* absolute KaTeX MathML inside a scrolling table must not widen the page */
@@ -512,3 +501,52 @@ html .chaprow p.src{margin:0;font-size:.82rem!important}
 /* 10i. phone: long inline code may break instead of widening the page */
 @media(max-width:640px){html[data-fam] main :not(pre)>code,html[data-fam] main bdi{white-space:normal!important;overflow-wrap:anywhere}}
 html main :not(pre)>code{direction:ltr;unicode-bidi:isolate}
+
+/* ---------- 11. The chapter page, applied to every summary site. Values come from section 1b; don't set sizes or colors here or in a site's own CSS ---------- */
+html:is([data-fam="ind"],[data-fam="rail"],[data-fam="os"],[data-fam="db"],[data-fam="cr"]) body{font-family:var(--pg-sans);font-size:var(--pg-text);line-height:var(--pg-line);color:var(--pg-ink)}
+html:is([data-fam="ind"],[data-fam="rail"],[data-fam="os"],[data-fam="db"],[data-fam="cr"]) main :is(p,li){color:var(--pg-soft)}
+html:is([data-fam="ind"],[data-fam="rail"],[data-fam="os"],[data-fam="db"],[data-fam="cr"]) main :is(p,li) strong{color:var(--pg-ink)}
+html[data-fam="db"].proto main :is(p,li){font-size:var(--pg-text);line-height:var(--pg-line)}
+/* chapter label */
+html:is([data-fam="ind"],[data-fam="rail"],[data-fam="os"],[data-fam="db"],[data-fam="cr"]) main :is(.page-eyebrow,.eyebrow,.ch-num,.chapnum){display:inline-block;font-family:var(--pg-sans);font-size:var(--pg-label);font-weight:700;letter-spacing:.12em;line-height:var(--pg-line);
+  color:var(--mta-acc);background:var(--mta-acc-soft);padding:6px 12px;border-radius:99px;margin-bottom:14px;text-transform:none}
+/* title */
+html:is([data-fam="ind"],[data-fam="rail"],[data-fam="os"],[data-fam="db"],[data-fam="cr"]) main :is(h1.page-title,.ch-head h1,section.chapter>h1,header.chap .chaptitle,h2.chapter){font-family:var(--pg-serif);font-weight:700;font-size:clamp(34px,4.4vw,var(--pg-title));line-height:1.15;letter-spacing:-.02em;color:var(--pg-ink);margin:0 0 14px}
+/* no divider lines around the page header */
+html[data-fam="os"] main .ch-head,html[data-fam="db"]:not(.proto) main header.chap{border:0;padding-bottom:0;margin-bottom:0}
+/* one-sentence intro, lead paragraph */
+html:is([data-fam="ind"],[data-fam="rail"],[data-fam="os"],[data-fam="db"],[data-fam="cr"]) main p:is(.page-subtitle,.hook,.lede){font-size:var(--pg-hook);line-height:1.55;color:var(--pg-soft);font-weight:400;background:none;border:0;border-radius:0;padding:0;margin:0 0 14px}
+html:is([data-fam="ind"],[data-fam="rail"],[data-fam="os"],[data-fam="db"],[data-fam="cr"]) main p:is(.klead,.lead){font-size:var(--pg-lead);line-height:1.6;color:var(--pg-soft);border:0;border-inline-start:3px solid var(--mta-acc);padding:0;padding-inline-start:20px;margin:24px 0 32px}
+/* section heading, sub-heading */
+html:is([data-fam="ind"],[data-fam="os"],[data-fam="rail"],[data-fam="db"]) main h2:not(a h2):not(.card h2):not(.chapter),html[data-fam="cr"] main h3:not(a h3){font-family:var(--pg-serif);font-weight:700;font-size:var(--pg-h2);
+  letter-spacing:-.015em;line-height:1.25;color:var(--pg-ink);margin:48px 0 18px;position:relative;padding:0;padding-inline-start:20px;border:0}
+html:is([data-fam="ind"],[data-fam="os"],[data-fam="rail"],[data-fam="db"]) main h2:not(a h2):not(.card h2):not(.chapter)::before,html[data-fam="cr"] main h3:not(a h3)::before{content:"";position:absolute;inset-inline:0 auto;top:.3em;bottom:.3em;width:4px;height:auto;border-radius:2px;background:var(--mta-acc)}
+html:is([data-fam="ind"],[data-fam="os"],[data-fam="rail"],[data-fam="db"]) main h3,html[data-fam="cr"] main h4{font-family:var(--pg-sans);font-weight:700;font-size:var(--pg-h3);color:var(--pg-ink);margin:30px 0 12px}
+/* boxes: .kbox everywhere; the communications pages still call theirs .box and get the same rules */
+:is(.kbox,html[data-fam="ind"] .box){--e:var(--bx-theory-e);--b:var(--bx-theory-b);--t:var(--bx-theory-t);border:1px solid var(--e);border-radius:var(--pg-box-radius);margin:var(--pg-box-gap) 0;padding:0;overflow:hidden;background:#fffefa;box-shadow:0 1px 2px rgba(28,25,23,.04),0 1px 3px rgba(28,25,23,.06)}
+:is(.kbox,html[data-fam="ind"] .box).theory{--e:var(--bx-theory-e);--b:var(--bx-theory-b);--t:var(--bx-theory-t)}
+:is(.kbox,html[data-fam="ind"] .box).formula{--e:var(--bx-formula-e);--b:var(--bx-formula-b);--t:var(--bx-formula-t)}
+:is(.kbox,html[data-fam="ind"] .box).example{--e:var(--bx-example-e);--b:var(--bx-example-b);--t:var(--bx-example-t)}
+:is(.kbox,html[data-fam="ind"] .box).warn{--e:var(--bx-warn-e);--b:var(--bx-warn-b);--t:var(--bx-warn-t)}
+:is(.kbox,html[data-fam="ind"] .box).exercise{--e:var(--bx-exercise-e);--b:var(--bx-exercise-b);--t:var(--bx-exercise-t)}
+:is(.kbox,html[data-fam="ind"] .box).summary{--e:var(--bx-summary-e);--b:var(--bx-summary-b);--t:var(--bx-summary-t)}
+:is(.kbox-h,html[data-fam="ind"] .box-head){display:flex;align-items:center;gap:12px;padding:var(--pg-box-head);background:var(--b);color:var(--t);border-bottom:1px solid var(--e);font-weight:700;font-size:var(--pg-box-title);line-height:var(--pg-line)}
+.kbox-h::before,html[data-fam="ind"] .box-head .icon{width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;border-radius:8px;font-size:16px;line-height:1;background:var(--t);color:#fff}
+.kbox-h::before{content:"📘"}
+.kbox.formula>.kbox-h::before{content:"📐"}.kbox.example>.kbox-h::before{content:"💡"}.kbox.warn>.kbox-h::before{content:"⚠️"}.kbox.exercise>.kbox-h::before{content:"✍️"}.kbox.summary>.kbox-h::before{content:"📌"}
+:is(.kbox-b,html[data-fam="ind"] .box-body){padding:var(--pg-box-body)}
+:is(.kbox,html[data-fam="ind"] .box).formula{background:var(--b)}
+:is(.kbox,html[data-fam="ind"] .box).formula :is(p,li){color:#78350f}
+.kbox-b>:first-child{margin-top:0}.kbox-b>:last-child{margin-bottom:0}
+@media(max-width:640px){
+  :root{--pg-h2:25px;--pg-lead:18px;--pg-hook:18px;--pg-box-head:10px 14px;--pg-box-body:12px 14px}
+}
+/* the text column: same width and same edges for title, text and boxes */
+html.mta-has-menu[data-fam="ind"] .app>main{max-width:calc(var(--pg-col) + 128px)!important;margin-inline:auto!important;width:100%;box-sizing:border-box}
+html.mta-has-menu[data-fam="rail"] .col{max-width:var(--pg-col)!important;margin-inline:auto!important}
+html.mta-has-menu[data-fam="os"] .wrap>main{max-width:var(--pg-col);margin-inline:auto}
+html.mta-has-menu[data-fam="os"] main :is(p,section>*,.box,details>*){max-width:none}
+html.mta-has-menu[data-fam="cr"] main{max-width:calc(var(--pg-col) + 120px)!important;margin-inline:auto!important}
+html.mta-has-menu[data-fam="db"]:not(.proto) main .wrap{max-width:var(--pg-col)!important;margin-inline:auto!important;box-sizing:border-box}
+html.mta-has-menu[data-fam="db"]:not(.proto) main .wrap>section{padding-inline:0}
+html.mta-has-menu[data-fam="db"]:not(.proto) main>header.chap{max-width:var(--pg-col);margin-inline:auto;box-sizing:border-box}
