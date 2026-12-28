@@ -634,3 +634,17 @@ html[data-mta-theme="dark"] .gtip b{color:#1c1917}
 html[data-mta-theme="dark"] .mta-srch-chip{background:#26241f;color:#e7e5e4;border-color:rgba(255,255,255,.18)}
 @media print{.mta-srch-chip{display:none}mark.mta-srch-hit{background:none}}
 @media(max-width:760px){.mta-srch-chip{bottom:calc(104px + env(safe-area-inset-bottom,0px))}}
+/* wide tables fit the column on a computer instead of being cut (an/tblchk.py finds the ones that don't) */
+@media(min-width:761px){
+main .tbl>table:has(td svg) td,main .tbl>table:has(td svg) th{padding:6px 7px}
+main .tbl>table:has(td svg) td>svg{max-width:88px;height:auto}
+main .tbl>table:has(td svg) td.mono{font-size:.8rem}
+main .tbl>table:has(td svg) td.mono,main .tbl>table:has(td svg) td.mono bdi{white-space:normal;overflow-wrap:break-word}
+html[data-fam="cr"] main .tbl-wrap table:has(tr>:nth-child(12)) :is(td,th){padding:8px 4px;font-size:.82rem}
+html[data-fam="cr"] main .tbl-wrap .hexw :is(td,th){padding:8px 6px;font-size:.76rem;word-break:break-all}
+html[data-fam="cr"] main .tbl-wrap .hexw :is(td,th):first-child{word-break:normal}
+html[data-fam="db"] main .how .rtwrap table{width:auto!important;max-width:100%!important}
+html[data-fam="db"] main .how .rtwrap :is(td,th){white-space:normal!important}
+}
+@media(min-width:1250px){html[data-fam="os"] main .vmex{--vw:max(100%,min(960px,100vw - 360px));max-width:none!important;width:var(--vw)!important;margin-inline:calc((100% - var(--vw))/2)!important}}
+@media(max-width:1249px){html[data-fam="os"] main .vmex{grid-template-columns:minmax(0,1fr);max-height:none}html[data-fam="os"] main .vx-vis{max-height:none}}
