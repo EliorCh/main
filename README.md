@@ -68,7 +68,8 @@ The theme can't fix these in CSS: they are about how the HTML is written. Each r
       not a vague one ("שכבות נוספות", "נקודות חשובות");
    4. under it, the definition where the concept is taught: the term in bold, then one plain sentence. Then a short list,
       formula, table or example. **No box of definitions at the top of the page**;
-   5. exercises with a hidden full solution, when the page has them;
+   5. exercises with a hidden full solution, when the page has them. The solution opens with the purple button and holds
+      one card per step (`<div class="st"><div class="st-l">label</div>…</div>`) and, last, the final answer (`<div class="fin">…</div>`);
    6. a "סיכום החלק" box, one line per concept, as the last thing before the pager.
 
    A box answers one question, and its title says which. Kinds and colors as in comsum: explanation (blue), formula (yellow),

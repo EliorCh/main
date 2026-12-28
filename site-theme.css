@@ -541,6 +541,24 @@ html:is([data-fam="ind"],[data-fam="os"],[data-fam="rail"],[data-fam="db"]) main
 @media(max-width:640px){
   :root{--pg-h2:25px;--pg-lead:18px;--pg-hook:18px;--pg-box-head:10px 14px;--pg-box-body:12px 14px}
 }
+/* exercise solution: purple button, then a framed green area with a white card per step and the final answer with a check mark.
+   <details class="sol"><summary>פתרון מלא</summary><div class="ans"><div class="st"><div class="st-l">label</div>…</div><div class="fin">final answer</div></div></details>
+   The communications, ML, algorithms and statistics pages use .reveal-btn/.solution/.step/.step-label/.final-answer and get the same look. */
+.kbox details.sol>.ans:has(>:is(.st,.fin,.step,.final-answer)),html[data-fam="ind"] .solution{border:1.5px solid var(--bx-example-e);border-radius:12px;background:var(--bx-example-b);padding:16px}
+:is(.ans>.st,html[data-fam="ind"] :is(.solution,.ans) .step){background:#fff;border:0;border-inline-start:3px solid var(--bx-example-t);border-radius:8px;padding:14px 18px;margin:0 0 12px}
+:is(.st-l,html[data-fam="ind"] .step-label){font-family:var(--pg-sans);font-size:15px;font-weight:700;line-height:1.5;letter-spacing:0;text-transform:none;color:var(--bx-example-t);margin:0 0 8px}
+:is(.ans>.fin,html[data-fam="ind"] :is(.solution,.ans) .final-answer){background:#fff;border:2px solid var(--bx-example-t);border-radius:10px;padding:14px 18px;margin:0;font-weight:600;color:var(--pg-ink)}
+:is(.ans>.fin,html[data-fam="ind"] :is(.solution,.ans) .final-answer)::before{content:"✓ ";color:var(--bx-example-t);font-weight:900}
+.ans>.st>:last-child{margin-bottom:0}.ans>.st>:nth-child(2),.ans>.st>:first-child{margin-top:0}
+html[data-fam="ind"] .exercise-card .exercise-q{border-bottom:0}
+html[data-fam="ind"] .exercise-card{background:#fafaf9}
+html[data-fam="ind"] .reveal-btn{display:inline-flex;align-items:center;gap:8px;width:auto;margin:0 24px 20px;padding:8px 18px;border:0;border-radius:9px;background:var(--bx-exercise-t);color:#fff;font-family:var(--pg-sans);font-size:.97rem;font-weight:700;line-height:1.5;cursor:pointer}
+html[data-fam="ind"] .reveal-btn::before{content:"▾";font-size:.9em}
+html[data-fam="ind"] .open>.reveal-btn::before{transform:rotate(180deg)}
+html[data-fam="ind"] .reveal-btn:hover{background:#5b21b6}
+html[data-fam="ind"] .reveal-btn:focus-visible{outline:3px solid #c4b5fd;outline-offset:2px}
+html[data-fam="ind"] .solution{margin:0 24px 24px}
+@media(max-width:640px){html[data-fam="ind"] .reveal-btn{margin:0 14px 16px}html[data-fam="ind"] .solution{margin:0 10px 14px}.kbox details.sol>.ans:has(>:is(.st,.fin,.step,.final-answer)),html[data-fam="ind"] .solution{padding:10px}:is(.ans>.st,html[data-fam="ind"] :is(.solution,.ans) .step){padding:12px}}
 /* the text column: same width and same edges for title, text and boxes */
 html.mta-has-menu[data-fam="ind"] .app>main{max-width:calc(var(--pg-col) + 128px)!important;margin-inline:auto!important;width:100%;box-sizing:border-box}
 html.mta-has-menu[data-fam="rail"] .col{max-width:var(--pg-col)!important;margin-inline:auto!important}
@@ -550,3 +568,6 @@ html.mta-has-menu[data-fam="cr"] main{max-width:calc(var(--pg-col) + 120px)!impo
 html.mta-has-menu[data-fam="db"]:not(.proto) main .wrap{max-width:var(--pg-col)!important;margin-inline:auto!important;box-sizing:border-box}
 html.mta-has-menu[data-fam="db"]:not(.proto) main .wrap>section{padding-inline:0}
 html.mta-has-menu[data-fam="db"]:not(.proto) main>header.chap{max-width:var(--pg-col);margin-inline:auto;box-sizing:border-box}
+html[data-fam="ind"] .exercise-card>details.sol{margin:0 24px 24px}
+@media(max-width:640px){html[data-fam="ind"] .exercise-card>details.sol{margin:0 10px 14px}}
+:is(.ans>.st,.ans>.fin,html[data-fam="ind"] :is(.solution,.ans),html[data-fam="ind"] .step){overflow-x:auto}
