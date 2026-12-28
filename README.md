@@ -81,6 +81,8 @@ The theme can't fix these in CSS: they are about how the HTML is written. Each r
    boxes never get a heading above them: their title bar already says it. A summary box is called "סיכום החלק", or "סיכום הפרק" on a chapter's last page.
    **Diagrams (SVG):** the page is RTL, so give every `<text>` a direction and a text-anchor, or it grows to the wrong side. No text outside the drawing,
    over a box edge or under a line (class `halo`). Scripts that wrap words (glossary) must skip everything inside `<svg>`, or the words disappear.
+   **Hover explanations** (`<span class="gt" data-tip="..." tabindex="0">`): once per page, at the first place in the text, never in a heading, a formula
+   or the sentence that defines the term. Check the meaning in context (common words match by accident). A rewrite of a page must keep them.
    Live example: `dlsum/cnn-pool.html`. Don't stack boxes where a sentence or a list
    is enough. Types of the same thing go in one list, or in a table when they are compared, never in side-by-side cards;
    a property (parameters, backprop) is not listed as if it were another type. Bold is for terms and labels, not whole paragraphs.

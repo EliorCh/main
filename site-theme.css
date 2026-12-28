@@ -616,3 +616,11 @@ html[data-fam="db"].proto body:not(.exw) main .ex:is(.gstep,.alg,.sqlstep,.mapx)
 @media(min-width:901px){html[data-fam="db"].proto:not(:has(body.exw)) body .wrap>:not(section):not(.zz):not(.zy){max-width:var(--db-col)!important;margin-inline:auto!important;box-sizing:border-box}}
 /* diagrams: a label that sits on a line gets a copy under it in the color of the paper (class halo), so the line never runs through the letters */
 html[data-mta-theme="dark"] svg text.halo{stroke:#ebe7df}
+/* hover explanations of terms (.gt opens a .gtip bubble), one look for every site that has them */
+html .gt{border-bottom:1.5px dotted var(--mta-acc,#64748b);cursor:help;text-decoration:none}
+html .gt:hover,html .gt:focus-visible{background:rgba(100,116,139,.14);border-bottom-style:solid;outline:none;border-radius:3px}
+html .gtip{position:fixed;z-index:9999;background:#1c1917;color:#fbf9f3;font-size:.9rem;line-height:1.5;padding:8px 12px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25);text-align:right;pointer-events:none}
+html .gtip b{color:#fbf9f3;margin-inline-end:.3em}
+html .gtip[hidden]{display:none!important}
+html[data-mta-theme="dark"] .gtip{background:#f5f1e8;color:#1c1917}
+html[data-mta-theme="dark"] .gtip b{color:#1c1917}
