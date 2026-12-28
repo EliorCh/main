@@ -75,9 +75,11 @@
     });
     return out.sort(function (a, b) { return b[0] - a[0]; }).slice(0, 60).map(function (x) { return x[1]; });
   }
+  /* a one-letter term is marked on the page only where it is a word of its own, not inside every word */
+  function alone(h, i) { var b = h[i - 1], a = h[i + 1]; return (!b || !WL.test(b)) && (!a || !WL.test(a)); }
   function mark(x, nx, T, cls) {
     var hit = []; for (var i = 0; i < x.length; i++) hit.push(false);
-    T.forEach(function (t) { var i = 0; while ((i = nx.indexOf(t, i)) >= 0) { for (var k = i; k < i + t.length; k++) hit[k] = true; i += t.length; } });
+    T.forEach(function (t) { var i = 0; while ((i = nx.indexOf(t, i)) >= 0) { if (!(cls && t.length < 2 && !alone(nx, i))) for (var k = i; k < i + t.length; k++) hit[k] = true; i += t.length; } });
     var o = "", on = false, open = cls ? '<mark class="' + cls + '">' : "<mark>";
     for (var j = 0; j < x.length; j++) { if (hit[j] && !on) { o += open; on = true; } if (!hit[j] && on) { o += "</mark>"; on = false; } o += esc(x[j]); }
     return o + (on ? "</mark>" : "");
@@ -132,9 +134,23 @@
   });
   document.addEventListener("click", function (e) { if (e.target.closest(".mta-menu-search, .mta-open-search")) open(); });
   /* ---- on arrival: mark the words in the target part and scroll to it ---- */
+  var chip = null;
+  function clear() {
+    document.querySelectorAll("mark.mta-srch-hit").forEach(function (m) { var p = m.parentNode; m.replaceWith(document.createTextNode(m.textContent)); p.normalize(); });
+    if (chip) { chip.remove(); chip = null; }
+  }
+  /* the reader is done: remove the marks, and the search word from the address, so that a refresh does not bring them back */
+  function dismiss() {
+    clear(); var u = new URL(location.href); u.searchParams.delete("q"); history.replaceState(history.state, "", u.pathname + u.search + u.hash);
+  }
+  function showChip(q) {
+    chip = document.createElement("div"); chip.className = "mta-srch-chip"; chip.dir = "rtl";
+    chip.innerHTML = '<span>מודגש: <b><bdi>' + esc(q.trim()) + '</bdi></b></span><button type="button">✕ הסר הדגשה</button>';
+    chip.querySelector("button").addEventListener("click", dismiss); document.body.appendChild(chip);
+  }
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && chip && ov.hidden) dismiss(); });
   function highlight(q, id) {
-    if (!q) return;
-    document.querySelectorAll("mark.mta-srch-hit").forEach(function (m) { m.replaceWith(document.createTextNode(m.textContent)); });
+    clear(); if (!q) return;
     var tgt = id && document.getElementById(id);
     var root = (tgt && (/^H[1-4]$/.test(tgt.tagName) ? (tgt.closest("section,article") || tgt.parentElement) : tgt)) || document.querySelector("main") || document.body;
     var T = terms(q), ph = norm(q.trim()); if (T.length > 1 && norm(root.textContent).indexOf(ph) >= 0) T = [ph];
@@ -147,6 +163,7 @@
       nd.replaceWith.apply(nd, Array.prototype.slice.call(span.childNodes)); n++;
     });
     var first = root.querySelector("mark.mta-srch-hit"), go = first || tgt;
+    if (first) showChip(q);
     if (go) { var d = go.closest("details"); if (d) d.open = true; go.scrollIntoView({ block: "center" }); }
   }
   var q0 = new URLSearchParams(location.search).get("q");

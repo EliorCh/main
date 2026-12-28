@@ -626,3 +626,11 @@ html[data-mta-theme="dark"] .gtip{background:#f5f1e8;color:#1c1917}
 html[data-mta-theme="dark"] .gtip b{color:#1c1917}
 /* run traces: columns stay aligned, a narrow screen scrolls instead of breaking the lines */
 .f.fl{white-space:pre!important;overflow-x:auto;overflow-wrap:normal;word-break:normal}
+/* after a search: what is marked on the page, and the button that removes the marks */
+.mta-srch-chip{position:fixed;left:0;right:0;margin-inline:auto;width:max-content;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:95;display:flex;align-items:center;gap:12px;max-width:calc(100vw - 24px);box-sizing:border-box;padding:7px 14px 7px 7px;border-radius:999px;background:#fff;color:#1d2433;border:1px solid #d6dbe6;box-shadow:0 6px 22px rgba(0,0,0,.2);font:500 14.5px/1.4 "Assistant",-apple-system,sans-serif}
+.mta-srch-chip span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mta-srch-chip b{background:#ffe58a;color:#111;border-radius:4px;padding:0 5px}
+.mta-srch-chip button{flex:none;border:0;border-radius:999px;padding:7px 14px;background:var(--mta-acc,#3b5bdb);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+html[data-mta-theme="dark"] .mta-srch-chip{background:#26241f;color:#e7e5e4;border-color:rgba(255,255,255,.18)}
+@media print{.mta-srch-chip{display:none}mark.mta-srch-hit{background:none}}
+@media(max-width:760px){.mta-srch-chip{bottom:calc(104px + env(safe-area-inset-bottom,0px))}}
