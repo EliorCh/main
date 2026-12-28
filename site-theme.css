@@ -597,3 +597,4 @@ html[data-fam="db"].proto:is(.has-dock,.has-srcdock){--db-col:900px}
  html[data-fam="db"].proto body .wrap>section.hero>p{max-width:none}
  html[data-fam="db"].proto body .wrap>section:not(.hero)>:is(p,ul,ol,.intro):not(.mathline):not(.zz):not(.zy){margin-inline-start:0!important;margin-inline-end:auto!important}
 }
+@media(min-width:901px){html[data-fam="db"].proto:not(.mta-menu-collapsed) body main header.chap{padding-top:36px}}
