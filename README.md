@@ -79,6 +79,9 @@ The theme can't fix these in CSS: they are about how the HTML is written. Each r
    inside a red box; a rule, formal definition or formula to memorize is yellow; a worked case is green; blue is only for explanation.
    **Headings above boxes** (as in comsum): exercises that close a page get a heading, "תרגיל" for one and "תרגילים" for more. Trap and summary
    boxes never get a heading above them: their title bar already says it. A summary box is called "סיכום החלק", or "סיכום הפרק" on a chapter's last page.
+   **When to draw:** if the lecturer drew it, the page draws it too; text alone is not a replacement. Also draw anything with parts that move, nest,
+   connect or change over time (tapes, stacks, memory, reductions, compilers, sets): before and after one step, or the blocks with arrows.
+   The drawing comes right after its explanation, uses the numbers of the page's own example, and has a one or two sentence caption that says what to look at.
    **Diagrams (SVG):** the page is RTL, so give every `<text>` a direction and a text-anchor, or it grows to the wrong side. No text outside the drawing,
    over a box edge or under a line (class `halo`). Scripts that wrap words (glossary) must skip everything inside `<svg>`, or the words disappear.
    **Hover explanations** (`<span class="gt" data-tip="..." tabindex="0">`): once per page, at the first place in the text, never in a heading, a formula
