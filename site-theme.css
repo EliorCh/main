@@ -614,3 +614,5 @@ html[data-fam="db"].proto body:not(.exw) main .ex:is(.gstep,.alg,.sqlstep,.mapx)
 @media(max-width:640px){html[data-fam="db"].proto body:not(.exw) main .ex:is(.gstep,.alg,.sqlstep,.mapx)>.q:first-child{margin-inline:-10px}}
 @media(max-width:640px){html[data-fam="db"].proto main pre{max-width:100%;overflow-x:auto!important;box-sizing:border-box}}
 @media(min-width:901px){html[data-fam="db"].proto:not(:has(body.exw)) body .wrap>:not(section):not(.zz):not(.zy){max-width:var(--db-col)!important;margin-inline:auto!important;box-sizing:border-box}}
+/* diagrams: a label that sits on a line gets a copy under it in the color of the paper (class halo), so the line never runs through the letters */
+html[data-mta-theme="dark"] svg text.halo{stroke:#ebe7df}
