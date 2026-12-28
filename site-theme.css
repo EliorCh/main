@@ -571,3 +571,7 @@ html.mta-has-menu[data-fam="db"]:not(.proto) main>header.chap{max-width:var(--pg
 html[data-fam="ind"] .exercise-card>details.sol{margin:0 24px 24px}
 @media(max-width:640px){html[data-fam="ind"] .exercise-card>details.sol{margin:0 10px 14px}}
 :is(.ans>.st,.ans>.fin,html[data-fam="ind"] :is(.solution,.ans),html[data-fam="ind"] .step){overflow-x:auto}
+/* operating systems: the dry-run tool no longer has room for a side column, so the explanation of the current step sits on top */
+html.mta-has-menu[data-fam="os"] main .tr-body{display:flex;flex-direction:column}
+html.mta-has-menu[data-fam="os"] main .tr-note{order:-1;min-height:5.2em;box-sizing:border-box;border:0;border-bottom:1px solid var(--line)}
+.ans>.st>.trace{margin-inline:-10px}
