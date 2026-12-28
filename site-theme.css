@@ -648,3 +648,26 @@ html[data-fam="db"] main .how .rtwrap :is(td,th){white-space:normal!important}
 }
 @media(min-width:1250px){html[data-fam="os"] main .vmex{--vw:max(100%,min(960px,100vw - 360px));max-width:none!important;width:var(--vw)!important;margin-inline:calc((100% - var(--vw))/2)!important}}
 @media(max-width:1249px){html[data-fam="os"] main .vmex{grid-template-columns:minmax(0,1fr);max-height:none}html[data-fam="os"] main .vx-vis{max-height:none}}
+/* drawings made with an/figs2.py: <figure class="dg">, the same look in every site */
+main figure.dg{margin:16px 0;padding:14px 12px 10px;background:#fffefa;border:1px solid rgba(28,25,23,.13);border-radius:12px;box-shadow:none;max-width:none;text-align:center}
+main figure.dg>div{direction:ltr;overflow-x:auto}
+main figure.dg svg{border:0;background:none;padding:0;box-shadow:none;display:block;margin-inline:auto;max-width:100%;height:auto;direction:ltr;unicode-bidi:isolate}
+main figure.dg figcaption{direction:rtl;margin:10px auto 0;max-width:62ch;font-size:.92rem;line-height:1.6;color:#57534e;text-align:center;font-style:normal}
+figure.dg svg text{fill:#1c1917;stroke:none;letter-spacing:0}
+figure.dg .txt,figure.dg .mut{font-family:var(--f-body,Heebo,Arial,sans-serif)}
+figure.dg .mtxt{font-family:ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace}
+figure.dg text.mut{fill:#6b645d}
+figure.dg .pap{fill:#fff;stroke:#44403c}
+figure.dg .ink{stroke:#44403c;fill:none}
+figure.dg .acc{stroke:#1d5f8f;fill:none}
+figure.dg .accf{fill:#1d5f8f;stroke:none}
+figure.dg .soft{fill:#e3eefb;stroke:#2f6fb0}
+figure.dg .accs{fill:#7db3e8;stroke:#1d5f8f}
+figure.dg .exf{fill:#def3e6;stroke:#1f7a4d}
+figure.dg .ff{fill:#fdf0c4;stroke:#a16207}
+figure.dg .wf{fill:#fde3e1;stroke:#b3261e}
+figure.dg .wl{stroke:#b3261e;fill:none}
+figure.dg .gd{fill:#1f7a4d;stroke:none}
+figure.dg .dot{fill:#8a8178;stroke:none}
+figure.dg circle.mut{fill:#a8a29e;stroke:none}
+html[data-mta-theme="dark"] main figure.dg{background:#ebe7df;border-color:transparent}
