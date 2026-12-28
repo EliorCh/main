@@ -578,3 +578,13 @@ html.mta-has-menu[data-fam="os"] main .tr-note{order:-1;min-height:5.2em;box-siz
 html.mta-has-menu[data-fam="os"] main :is(.tr-code,.tr-side){flex:1 1 100%}
 html[data-fam="os"] main .tr-side>*{max-width:100%;overflow-x:auto}
 @media(max-width:640px){html[data-fam="os"] main .trace :is(th,td){padding:6px 5px!important;font-size:12.5px}html[data-fam="os"] main .tr-ctrl{flex-wrap:wrap}html[data-fam="os"] main .tr-buf{min-width:6em}.ans>.st>.trace{margin-inline:-8px}}
+/* databases: solutions outside a box, same look. In the split screen the "show solution" button is the purple one, and the bar is only a label */
+html[data-fam="db"] details.sol:has(>.ans),html[data-fam="db"].proto details.sol:has(>.ans){border:0!important;border-radius:0!important;background:none!important;padding:0;margin:14px 0 24px}
+html[data-fam="db"] details.sol:has(>.ans)>summary:not(.splw *){display:inline-flex;align-items:center;gap:8px;list-style:none;cursor:pointer;background:var(--bx-exercise-t)!important;color:#fff!important;border-radius:9px!important;padding:8px 18px;margin:0;font-weight:700;font-size:.97rem;line-height:1.5}
+html[data-fam="db"] details.sol:has(>.ans)>summary:not(.splw *)::-webkit-details-marker{display:none}
+html[data-fam="db"] details.sol:has(>.ans)>summary:not(.splw *)::before{content:"▾";font-size:.9em}
+html[data-fam="db"] details.sol[open]:has(>.ans)>summary:not(.splw *)::before{transform:rotate(180deg)}
+html[data-fam="db"] details.sol>.ans{margin-top:14px;border:1.5px solid var(--bx-example-e);border-radius:12px;background:var(--bx-example-b);padding:16px}
+html[data-fam="db"] .splsolbar .splshow{background:var(--bx-exercise-t)!important;border-color:var(--bx-exercise-t)!important;color:#fff!important}
+html[data-fam="db"].proto .ans>.st>p:not(.mathline){margin-inline:0}
+@media(max-width:640px){html[data-fam="db"] details.sol>.ans{padding:10px}}
