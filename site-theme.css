@@ -598,3 +598,19 @@ html[data-fam="db"].proto:is(.has-dock,.has-srcdock){--db-col:900px}
  html[data-fam="db"].proto body .wrap>section:not(.hero)>:is(p,ul,ol,.intro):not(.mathline):not(.zz):not(.zy){margin-inline-start:0!important;margin-inline-end:auto!important}
 }
 @media(min-width:901px){html[data-fam="db"].proto:not(.mta-menu-collapsed) body main header.chap{padding-top:36px}}
+/* databases, reading pages (not the exercise pages with the split screen): the same column as all the other sites, text fills it */
+html[data-fam="db"].proto:not(:has(body.exw)){--db-col:var(--pg-col)}
+@media(min-width:901px){
+ html[data-fam="db"].proto:not(:has(body.exw)) body .wrap>section:not(.hero):not(.zz):not(.zy):not(.zx){max-width:var(--db-col)!important;margin-inline:auto!important}
+}
+html[data-fam="db"].proto main section :is(p,li,.intro):not(.zz):not(.zy):not(.mathline){max-width:none!important}
+html[data-fam="db"].proto main section>:is(p,ul,ol):not(.zz):not(.zy){max-width:none!important}
+html[data-fam="db"].proto main .kbox-b>.tbl{margin-inline:0;max-width:100%!important}
+/* databases: an interactive worked example is an example, so it is green like every example box */
+html[data-fam="db"].proto body:not(.exw) main .ex:is(.gstep,.alg,.sqlstep,.mapx){border:1px solid var(--bx-example-e);border-radius:var(--pg-box-radius);padding-top:0;overflow:hidden;background:#fffefa}
+html[data-fam="db"].proto body:not(.exw) main .ex:is(.gstep,.alg,.sqlstep,.mapx)>.q:first-child{margin:0 -22px 16px;padding:var(--pg-box-head);border-radius:0;background:var(--bx-example-b);border-bottom:1px solid var(--bx-example-e);font-size:var(--pg-text)}
+html[data-fam="db"].proto body:not(.exw) main .ex:is(.gstep,.alg,.sqlstep,.mapx)>.q:first-child>b:first-child{color:var(--bx-example-t);font-size:var(--pg-box-title)}
+html[data-fam="db"].proto body:not(.exw) main .ex:is(.gstep,.alg,.sqlstep,.mapx)>.q:first-child>b:first-child::before{content:"💡";margin-inline-end:8px}
+@media(max-width:640px){html[data-fam="db"].proto body:not(.exw) main .ex:is(.gstep,.alg,.sqlstep,.mapx)>.q:first-child{margin-inline:-10px}}
+@media(max-width:640px){html[data-fam="db"].proto main pre{max-width:100%;overflow-x:auto!important;box-sizing:border-box}}
+@media(min-width:901px){html[data-fam="db"].proto:not(:has(body.exw)) body .wrap>:not(section):not(.zz):not(.zy){max-width:var(--db-col)!important;margin-inline:auto!important;box-sizing:border-box}}
