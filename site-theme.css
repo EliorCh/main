@@ -329,7 +329,6 @@ html[data-fam="cr"] main h2.chapter .num{background:var(--mta-acc-soft);color:va
 html[data-fam="db"] header.chap{display:block;border-bottom:1px solid #e7e5e0;padding-bottom:18px;text-align:right}
 html[data-fam="db"] header.chap .chapnav{display:none}
 html[data-fam="db"] header.chap .chapmid{text-align:right;justify-items:start}
-html[data-fam="db"] header.chap .seg2{margin-inline:0}
 html[data-fam="cr"] main h3 .sec{font-family:"Assistant",sans-serif;font-size:16px;font-weight:800;color:var(--mta-acc)}
 /* boxes: rounded card with a colored header bar */
 html[data-fam="os"] .box{border:1px solid var(--ce,#e7e5e0);border-inline-start:1px solid var(--ce,#e7e5e0);border-radius:14px;padding:0;overflow:hidden;background:#fffefa;box-shadow:0 1px 2px rgba(28,25,23,.04),0 1px 3px rgba(28,25,23,.06)}
@@ -513,7 +512,7 @@ html:is([data-fam="ind"],[data-fam="rail"],[data-fam="os"],[data-fam="db"],[data
 /* title */
 html:is([data-fam="ind"],[data-fam="rail"],[data-fam="os"],[data-fam="db"],[data-fam="cr"]) main :is(h1.page-title,.ch-head h1,section.chapter>h1,header.chap .chaptitle,h2.chapter){font-family:var(--pg-serif);font-weight:700;font-size:clamp(34px,4.4vw,var(--pg-title));line-height:1.15;letter-spacing:-.02em;color:var(--pg-ink);margin:0 0 14px}
 /* no divider lines around the page header */
-html[data-fam="os"] main .ch-head,html[data-fam="db"]:not(.proto) main header.chap{border:0;padding-bottom:0;margin-bottom:0}
+html[data-fam="os"] main .ch-head,html[data-fam="db"] main header.chap{border:0;padding-bottom:0;margin-bottom:0}
 /* one-sentence intro, lead paragraph */
 html:is([data-fam="ind"],[data-fam="rail"],[data-fam="os"],[data-fam="db"],[data-fam="cr"]) main p:is(.page-subtitle,.hook,.lede){font-size:var(--pg-hook);line-height:1.55;color:var(--pg-soft);font-weight:400;background:none;border:0;border-radius:0;padding:0;margin:0 0 14px}
 html:is([data-fam="ind"],[data-fam="rail"],[data-fam="os"],[data-fam="db"],[data-fam="cr"]) main p:is(.klead,.lead){font-size:var(--pg-lead);line-height:1.6;color:var(--pg-soft);border:0;border-inline-start:3px solid var(--mta-acc);padding:0;padding-inline-start:20px;margin:24px 0 32px}
@@ -588,3 +587,13 @@ html[data-fam="db"] details.sol>.ans{margin-top:14px;border:1.5px solid var(--bx
 html[data-fam="db"] .splsolbar .splshow{background:var(--bx-exercise-t)!important;border-color:var(--bx-exercise-t)!important;color:#fff!important}
 html[data-fam="db"].proto .ans>.st>p:not(.mathline){margin-inline:0}
 @media(max-width:640px){html[data-fam="db"] details.sol>.ans{padding:10px}}
+/* databases: title, intro, headings and text start on the same line (the column keeps its own width: normal, folded menu, data dock) */
+html[data-fam="db"].proto{--db-col:968px}
+html[data-fam="db"].proto.mta-menu-collapsed{--db-col:1120px}
+html[data-fam="db"].proto:is(.has-dock,.has-srcdock){--db-col:900px}
+@media(min-width:901px){
+ html[data-fam="db"].proto body main header.chap,html[data-fam="db"].proto body .wrap>section.hero{max-width:var(--db-col)!important;margin-inline:auto!important;box-sizing:border-box}
+ html[data-fam="db"].proto body .wrap>.kbox{max-width:var(--db-col)!important;margin-inline:auto!important}
+ html[data-fam="db"].proto body .wrap>section.hero>p{max-width:none}
+ html[data-fam="db"].proto body .wrap>section:not(.hero)>:is(p,ul,ol,.intro):not(.mathline):not(.zz):not(.zy){margin-inline-start:0!important;margin-inline-end:auto!important}
+}

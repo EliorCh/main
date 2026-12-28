@@ -79,6 +79,9 @@ The theme can't fix these in CSS: they are about how the HTML is written. Each r
    is enough. Types of the same thing go in one list, or in a table when they are compared, never in side-by-side cards;
    a property (parameters, backprop) is not listed as if it were another type. Bold is for terms and labels, not whole paragraphs.
 
+   **No menu inside a page.** Moving between a chapter, its parts and its exercises is done from the side menu, the previous/next buttons and the
+   "to the chapter's exercise" link at the end. No tabs or switchers under the title.
+
    Each unit also ends with a summary page (`sum-*.html`), and each site has one general summary page (formulas and glossary).
    Exercise pages, past exams, code appendices and home pages are exempt.
 11. **Page length: aim for 1,000–1,500 words.** Above 2,000 words, not counting code, split the page. Split where one concept
