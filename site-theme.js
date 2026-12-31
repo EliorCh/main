@@ -188,8 +188,9 @@
   var COFFEE = "https://buymeacoffee.com/elior", PAYBOX = "https://links.payboxapp.com/juFsgRGlh8b",
       BIT = "https://www.bitpay.co.il/app/share-info?i=z4ZSd5kC&j=true";
   var IMG = (me && me.src ? me.src.replace(/site-theme\.js.*$/, "") : "../main/") + "img/";
-  /* set to false after the first donation: the chooser goes back to the regular text */
-  var NO_COFFEE_YET = true;
+  /* how many coffees were donated so far: update by hand (Bit and PayBox can't be read from here).
+     The number of visits next to it updates by itself */
+  var COFFEES = 2;
   /* the chooser opens by itself once every POP_DAYS days per visitor, counted separately for each site
      (first folder in the address); a click on a donation link stops it on all the sites for DONATE_DAYS */
   var POP_SITE = "mta-coffee-next:" + (location.pathname.split("/")[1] || "home"), POP_ALL = "mta-coffee-clicked-until",
@@ -206,9 +207,7 @@
     a.innerHTML =
       '<div class="mta-coffee-pop" hidden>' +
         '<button type="button" class="mta-cf-x" aria-label="סגירה">×</button>' +
-        (NO_COFFEE_YET
-          ? '<p><span class="mta-cf-head">אני על אפס קפה, ו-<bdi dir="ltr">Claude</bdi> על מנוי בתשלום 🥲</span><span class="mta-cf-any"><span class="mta-cf-sub" hidden>ו-<bdi dir="ltr">Claude</bdi> על מנוי בתשלום. </span>אם האתר חסך לך זמן לפני המבחן, אפשר לעזור לי לממן אותו. כל סכום יתקבל בברכה.</span></p>'
-          : '<p>האתר עזר לך? אפשר לפרגן בקפה ☕<span class="mta-cf-any">כל סכום יתקבל בברכה ויעזור לי לממן את <bdi dir="ltr">Claude</bdi> שמתחזק את האתרים</span></p>') +
+        '<p><span class="mta-cf-head">כבר תרמו לי ' + COFFEES + ' קפה ☕</span><span class="mta-cf-any">תודה למי שפרגן! <bdi dir="ltr">Claude</bdi>, שמתחזק את האתרים, עדיין על מנוי בתשלום. אם האתר חסך לך זמן לפני המבחן, אפשר לעזור לי לממן אותו. כל סכום יתקבל בברכה.</span></p>' +
         '<a class="mta-cf mta-cf-app" href="' + BIT + '" target="_blank" rel="noopener"><img src="' + IMG + 'bit.png" alt=""><span><b dir="ltr">bit</b></span></a>' +
         '<div class="mta-cf-qr" hidden><img src="' + IMG + 'bit-qr.png" alt="QR לתשלום בביט"><span>ביט עובד רק מהטלפון:<br>סרקו את הקוד במצלמה</span><a class="mta-cf-open" href="' + BIT + '" target="_blank" rel="noopener">או לפתוח את הקישור כאן</a></div>' +
         '<a class="mta-cf mta-cf-app" href="' + PAYBOX + '" target="_blank" rel="noopener"><img src="' + IMG + 'paybox.png" alt=""><span><b dir="ltr">PayBox</b></span></a>' +
@@ -217,7 +216,7 @@
       '</div>' +
       '<button type="button" class="mta-coffee-btn" aria-expanded="false" aria-label="קנו לי קפה"><span class="mta-coffee-i">☕</span><span class="mta-coffee-t">קנו לי קפה</span></button>';
     var btn = a.querySelector(".mta-coffee-btn"), pop = a.querySelector(".mta-coffee-pop");
-    /* "X visits in the last week, 0 coffees": the number (all the sites together) comes from GoatCounter's public counter, which must be turned on there
+    /* "X visits in the last week, and 2 coffees so far": the number (all the sites together) comes from GoatCounter's public counter, which must be turned on there
        ("Allow adding visitor counts on your website"). If it can't be read, the regular headline stays */
     var counted = false;
     function visits() {
@@ -229,8 +228,7 @@
         .then(function (d) {
           var n = d ? +String(d.count).replace(/\D/g, "") : 0;
           if (!n) return;
-          head.innerHTML = '<bdi dir="ltr">' + n.toLocaleString("en-US") + "</bdi> כניסות בשבוע האחרון, אבל 0 קפה 🥲";
-          a.querySelector(".mta-cf-sub").hidden = false;
+          head.innerHTML = '<bdi dir="ltr">' + n.toLocaleString("en-US") + "</bdi> כניסות בשבוע האחרון, ובינתיים " + COFFEES + " קפה ☕";
         }).catch(function () {});
     }
     function show(on) { if (on) visits(); pop.hidden = !on; if (!on) [].forEach.call(a.querySelectorAll(".mta-cf-qr"), function (q) { q.hidden = true; }); btn.setAttribute("aria-expanded", on ? "true" : "false"); }
