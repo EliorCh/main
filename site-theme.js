@@ -207,7 +207,7 @@
     a.innerHTML =
       '<div class="mta-coffee-pop" hidden>' +
         '<button type="button" class="mta-cf-x" aria-label="סגירה">×</button>' +
-        '<p><span class="mta-cf-head">כבר תרמו לי ' + COFFEES + ' קפה ☕</span><span class="mta-cf-any">תודה למי שפרגן! <bdi dir="ltr">Claude</bdi>, שמתחזק את האתרים, עדיין על מנוי בתשלום. אם האתר חסך לך זמן לפני המבחן, אפשר לעזור לי לממן אותו. כל סכום יתקבל בברכה.</span></p>' +
+        '<p><span class="mta-cf-head">כבר תרמו לי ' + COFFEES + ' קפה ☕</span><span class="mta-cf-any">האתר חסך לך זמן לפני המבחן? קפה ממך ייתן לי מוטיבציה להמשיך, ויעזור לי לממן את <bdi dir="ltr">Claude</bdi> שמתחזק את האתרים. כל סכום יתקבל בברכה.</span></p>' +
         '<a class="mta-cf mta-cf-app" href="' + BIT + '" target="_blank" rel="noopener"><img src="' + IMG + 'bit.png" alt=""><span><b dir="ltr">bit</b></span></a>' +
         '<div class="mta-cf-qr" hidden><img src="' + IMG + 'bit-qr.png" alt="QR לתשלום בביט"><span>ביט עובד רק מהטלפון:<br>סרקו את הקוד במצלמה</span><a class="mta-cf-open" href="' + BIT + '" target="_blank" rel="noopener">או לפתוח את הקישור כאן</a></div>' +
         '<a class="mta-cf mta-cf-app" href="' + PAYBOX + '" target="_blank" rel="noopener"><img src="' + IMG + 'paybox.png" alt=""><span><b dir="ltr">PayBox</b></span></a>' +
